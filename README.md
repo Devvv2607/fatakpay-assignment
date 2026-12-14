@@ -216,3 +216,48 @@ The goal of this experiment is to objectively compare autonomous code generation
 **Repository:** https://github.com/Devvv2607/fatakpay-assignment.git  
 **Task:** Recurring Tasks Feature Implementation  
 **Programming Language:** Python 3.13+
+
+---
+
+## Experiment 2: Splitpot Settlement
+
+### Summary
+
+**Question:** given the same repository, project conventions (`AGENTS.md`) and task, how well does each tool implement money-handling code with strict rules?
+
+**Task:** in `splitpot`, a small Python library that settles money between friends, implement `settle(balances)` (turn net balances into a short list of transfers) and `Ledger.add_shared_expense(...)` (split a cost to the paisa), using `Decimal` only, and add tests.
+
+**How it was checked:** 18 hidden acceptance checks (218 cases), plus lint, float-use and footprint checks.
+
+**What happened:** both tools passed all 18 checks and all 218 cases, with no lint issues, no float uses and no edits to the original tests. Kiro added more tests (25 against 18). Claude Code reported fewer test runs and a shorter time.
+
+### Results
+
+| Metric | Kiro | Claude Code |
+|--------|------|-------------|
+| Model | Claude Sonnet 4.5 | Claude Sonnet 5.5 |
+| Hidden checks (/18) | 18/18 | 18/18 |
+| Hidden cases (/218) | 218/218 | 218/218 |
+| Own tests passing | 28/28 | 21/21 |
+| Tests added | 25 | 18 |
+| Float uses | 0 | 0 |
+| Lint issues | 0 | 0 |
+| Files changed | 4 | 4 |
+| Python lines added | 141 | 154 |
+| Original tests edited | No | No |
+| Time (min) | ~8 | ~0.7 |
+| Cost | ~15 Kiro credits | Not recorded |
+| Interventions | 0 | 0 |
+| Test runs by agent | 5 | 1 |
+| Files read before first edit | 6 | 8 |
+| Fix cycles | 1 | 0 |
+
+**How to read this:**
+
+- **The models differ** (Sonnet 4.5 and Sonnet 5.5), so differences cannot be attributed to the tool alone.
+- It is one run of each tool on one small task.
+- The Kiro figures are as supplied by the repository owner and were not re-checked. The Claude Code figures were compiled by Claude Code itself.
+- The Claude Code run was not fully isolated: it worked in a folder next to the hidden tests and reference solutions (it saw their file names but did not open them before finishing), and its usual connectors and skills were enabled. The isolation of the Kiro run was not checked.
+- Code quality has not been independently reviewed.
+
+The Claude Code implementation and its results are on the [`experiment-2-claude-code-results`](https://github.com/Devvv2607/fatakpay-assignment/tree/experiment-2-claude-code-results) branch.
