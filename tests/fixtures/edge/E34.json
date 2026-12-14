@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Mr. Ankit?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Please confirm your date of birth.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "2nd May 1991.",
+    "stime": 9.5,
+    "etime": 11.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thanks. Your balance is 4000 rupees.",
+    "stime": 12.5,
+    "etime": 14.5
+  }
+]

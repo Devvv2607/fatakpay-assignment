@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, this is ABC Finance calling for Mr. Rohit.",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Speaking. How much do I owe?",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "It is 32000 rupees in total.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Okay.",
+    "stime": 9.5,
+    "etime": 11.5
+  }
+]

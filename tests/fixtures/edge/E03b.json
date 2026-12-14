@@ -1,0 +1,14 @@
+[
+  {
+    "speaker": "IVR",
+    "text": "Press 1 to talk to an agent.",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "IVR",
+    "text": "Your call is important to us.",
+    "stime": 3.5,
+    "etime": 5.5
+  }
+]

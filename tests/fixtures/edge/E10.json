@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, I am your collections assistant from Essex Finance, calling about class B loans.",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "I was at a cocktail party reading Dickens and eating shitake mushrooms.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Mera saala kal aa raha hai, woh payment karega.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "No problem. The ullu painting in your profile is nice.",
+    "stime": 9.5,
+    "etime": 11.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Okay, thanks.",
+    "stime": 12.5,
+    "etime": 14.5
+  }
+]

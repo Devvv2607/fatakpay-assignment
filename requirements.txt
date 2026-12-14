@@ -1,0 +1,11 @@
+# Runtime (Streamlit Community Cloud: Python 3.13, CPU, ~1 GB RAM; no torch). Exact pins: joblib models
+# are only guaranteed to load with the same scikit-learn version.
+pydantic==2.14.1
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.2.6
+joblib==1.5.2
+PyYAML==6.0.3
+streamlit==1.50.0
+httpx==0.28.1
+matplotlib==3.10.7

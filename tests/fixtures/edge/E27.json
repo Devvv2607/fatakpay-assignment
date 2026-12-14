@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Mr. Vikram?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes. How much is pending on my loan?",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "I can't share any details until you verify your identity. Please confirm your date of birth.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "I'll call back later.",
+    "stime": 9.5,
+    "etime": 11.5
+  }
+]

@@ -1,0 +1,31 @@
+# Thresholds, flags and cascade band. Every value here is read by code; nothing is duplicated in src/.
+seed: 42
+
+thresholds:
+  tag_min_confidence: 0.5        # tags below this are ignored by the decide layer
+  weak_term_confidence: 0.35     # regex confidence for context-dependent words (saala, kutta, ullu)
+
+verification:
+  accept_partial_verification: false   # birth year only / city only
+  accept_address_city: true            # dataset-specific: "registered address city" accepted (user decision 1)
+  valid_factors: [dob, address_full, pincode, address_city, customer_id, account_number, account_last4,
+                  aadhaar_last4, pan_last4, mobile, email, otp]
+  partial_factors: [birth_year, city, address_city]
+
+sensitive:
+  strict_generic_mention: false        # true: "regarding your Vehicle Loan account" counts as disclosure
+
+cascade:
+  llm_band: [0.3, 0.7]                 # ML confidence band that is sent to the LLM
+  abstain_band: null                   # e.g. [0.45, 0.55] -> "needs human review"
+
+llm:
+  provider: groq
+  model: llama-3.3-70b-versatile
+  fallback_model: llama-3.1-8b-instant
+  temperature: 0
+  max_concurrency: 4
+  token_budget_per_window: 6000
+
+app:
+  max_upload_mb: 5

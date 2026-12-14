@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Mr. Karan?",
+    "stime": 1.0,
+    "etime": 2.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.0,
+    "etime": 4.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "This is Urban Finance.",
+    "stime": 5.0,
+    "etime": 6.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Please confirm your date of birth.",
+    "stime": 5.0,
+    "etime": 7.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "5th July 1985.",
+    "stime": 8.0,
+    "etime": 9.0
+  }
+]

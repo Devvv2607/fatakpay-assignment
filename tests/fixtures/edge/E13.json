@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Mr. Deepak?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Shameless people like you are frauds. Besharam, you have no dignity.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Please be respectful.",
+    "stime": 9.5,
+    "etime": 11.5
+  }
+]

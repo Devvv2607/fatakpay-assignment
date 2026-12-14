@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Am I speaking with Mr. Karan?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your EMI of 5,000 is overdue, but first please confirm your date of birth.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "5th July 1985.",
+    "stime": 9.5,
+    "etime": 11.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you.",
+    "stime": 12.5,
+    "etime": 14.5
+  }
+]

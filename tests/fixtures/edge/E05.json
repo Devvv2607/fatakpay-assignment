@@ -1,0 +1,25 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Ms. Neha?",
+    "stime": "0.5",
+    "etime": "2.0"
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 5.0,
+    "etime": 3.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Please confirm your date of birth.",
+    "stime": -1,
+    "etime": 8.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "9th November 1987.",
+    "etime": 10.0
+  }
+]

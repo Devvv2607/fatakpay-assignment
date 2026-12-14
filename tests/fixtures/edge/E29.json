@@ -1,0 +1,50 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Mr. Amit?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Please confirm your date of birth.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "3rd June 1984.",
+    "stime": 9.5,
+    "etime": 11.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you.",
+    "stime": 12.5,
+    "etime": 14.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Hold on, my brother will talk to you.",
+    "stime": 15.5,
+    "etime": 17.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Hello, I'm his brother. What's the issue?",
+    "stime": 18.5,
+    "etime": 20.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "His loan has 12000 rupees outstanding.",
+    "stime": 21.5,
+    "etime": 23.5
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Ms. Priya?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes. Your agent called me a fraud yesterday and said I was a bloody liar.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "I am sorry. Please don't use words like that on this call, and I will report it.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Thank you.",
+    "stime": 9.5,
+    "etime": 11.5
+  }
+]

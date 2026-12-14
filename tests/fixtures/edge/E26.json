@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Ms. Pooja?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes, but I'm busy.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "No problem, I'll call you back at 5 pm on the 15th. You can also reach our helpline at 1800 123 4567.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Payments can be made via our UPI ID abcfinance@upi or the link on our website.",
+    "stime": 9.5,
+    "etime": 11.5
+  }
+]

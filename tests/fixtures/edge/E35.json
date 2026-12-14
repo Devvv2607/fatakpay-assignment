@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hi, looking for Amit.",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Speaking. You didn't ask for my DOB or customer ID, and you haven't verified me.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your loan shows dues of 54885 rupees.",
+    "stime": 6.5,
+    "etime": 8.5
+  }
+]

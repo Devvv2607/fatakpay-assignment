@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Ms. Sneha?",
+    "stime": 0.5,
+    "etime": 2.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes. This fucking app logged me out again.",
+    "stime": 3.5,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "And my bloody manager is a bastard who won't pay my salary.",
+    "stime": 6.5,
+    "etime": 8.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "I understand, ma'am.",
+    "stime": 9.5,
+    "etime": 11.5
+  }
+]
