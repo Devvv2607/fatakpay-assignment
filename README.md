@@ -1,8 +1,8 @@
-# AI Code Generation Experiment: Kiro vs Claude
+# AI Code Generation Experiment: Kiro vs Claude Code
 
 ## Experiment Overview
 
-This repository contains an experiment comparing code generation capabilities between **Kiro AI** (an agentic AI software engineer) and **Claude AI** (conversational AI assistant) for implementing a recurring tasks feature in a Python CLI task manager.
+This repository contains an experiment comparing code generation capabilities between **Kiro AI** (an agentic AI software engineer) and **Claude Code** (Anthropic's agentic coding tool) for implementing a recurring tasks feature in a Python CLI task manager.
 
 ### Experiment Design
 
@@ -25,45 +25,45 @@ This repository contains an experiment comparing code generation capabilities be
 
 ### Implementation Quality
 
-| Aspect | Kiro AI | Claude AI |
+| Aspect | Kiro AI | Claude Code |
 |--------|---------|-----------|
-| **Completeness** | ✅ Full implementation | 🔍 *To be evaluated* |
-| **Code Quality** | Clean, idiomatic Python | 🔍 *To be evaluated* |
-| **Test Coverage** | 25 tests (10 new + 15 existing) | 🔍 *To be evaluated* |
-| **Backwards Compatibility** | ✅ Fully maintained | 🔍 *To be evaluated* |
-| **Documentation** | Comprehensive summary provided | 🔍 *To be evaluated* |
+| **Completeness** | ✅ Full implementation | ✅ Full implementation |
+| **Code Quality** | Clean, idiomatic Python | Not independently reviewed |
+| **Test Coverage** | 25 tests (10 new + 15 existing) | 35 tests (20 new + 15 existing) |
+| **Backwards Compatibility** | ✅ Fully maintained | ✅ Fully maintained |
+| **Documentation** | Comprehensive summary provided | Summary (`RESULTS.md`) and README usage section |
 
 ### Development Metrics
 
-| Metric | Kiro AI | Claude AI |
+| Metric | Kiro AI | Claude Code |
 |--------|---------|-----------|
-| **Files Modified** | 3 files | 🔍 *To be evaluated* |
-| **Files Created** | 2 test files | 🔍 *To be evaluated* |
-| **Lines of Code** | ~350 lines (including tests) | 🔍 *To be evaluated* |
-| **Test Pass Rate** | 100% (25/25 tests) | 🔍 *To be evaluated* |
-| **Execution Time** | ~2.90 seconds (full test suite) | 🔍 *To be evaluated* |
-| **Development Time** | Single autonomous session | 🔍 *To be evaluated* |
+| **Files Modified** | 3 files | 5 files (incl. README) |
+| **Files Created** | 2 test files | 1 test file |
+| **Lines of Code** | ~350 lines (including tests) | ~200 lines added (including tests and docs) |
+| **Test Pass Rate** | 100% (25/25 tests) | 100% (35/35 tests) |
+| **Execution Time** | ~2.90 seconds (full test suite) | ~2.1 seconds (35 tests) |
+| **Development Time** | Single autonomous session | Single autonomous session |
 
 ### Feature Implementation Details
 
-| Feature | Kiro AI | Claude AI |
+| Feature | Kiro AI | Claude Code |
 |---------|---------|-----------|
-| **CLI Flag (`--every`)** | ✅ Implemented with validation | 🔍 *To be evaluated* |
-| **Task Model Extension** | ✅ Added `recur_interval` field | 🔍 *To be evaluated* |
-| **Auto-Creation Logic** | ✅ Creates new task on completion | 🔍 *To be evaluated* |
-| **Date Calculation** | ✅ Uses existing interval parser | 🔍 *To be evaluated* |
-| **Display Format** | ✅ Shows "every Xd/Xw" in list | 🔍 *To be evaluated* |
-| **Error Handling** | ✅ Validates interval format | 🔍 *To be evaluated* |
-| **Edge Cases** | ✅ Handles tasks without due dates | 🔍 *To be evaluated* |
+| **CLI Flag (`--every`)** | ✅ Implemented with validation | ✅ Implemented with validation |
+| **Task Model Extension** | ✅ Added `recur_interval` field | ✅ Added `every` field (saved only for recurring tasks) |
+| **Auto-Creation Logic** | ✅ Creates new task on completion | ✅ Creates new task on completion, once per task |
+| **Date Calculation** | ✅ Uses existing interval parser | ✅ Uses existing interval parser, whole days only |
+| **Display Format** | ✅ Shows "every Xd/Xw" in list | ✅ Shows "(every Xd/Xw)" in list |
+| **Error Handling** | ✅ Validates interval format | ✅ Rejects bad, zero, sub-day and out-of-range intervals, and a missing `--due` |
+| **Edge Cases** | ✅ Handles tasks without due dates | ✅ Handles tasks without due dates and repeated `done` |
 
 ### Test Coverage
 
-| Test Category | Kiro AI | Claude AI |
+| Test Category | Kiro AI | Claude Code |
 |---------------|---------|-----------|
-| **Unit Tests** | 8 recurring task tests | 🔍 *To be evaluated* |
-| **Integration Tests** | 2 CLI workflow tests | 🔍 *To be evaluated* |
-| **Edge Case Coverage** | ✅ Comprehensive | 🔍 *To be evaluated* |
-| **Legacy Compatibility** | ✅ Verified with old data format | 🔍 *To be evaluated* |
+| **Unit Tests** | 8 recurring task tests | 7 store-level test cases |
+| **Integration Tests** | 2 CLI workflow tests | 13 command-line test cases |
+| **Edge Case Coverage** | ✅ Comprehensive | ✅ Month, year and leap-day boundaries, bad input |
+| **Legacy Compatibility** | ✅ Verified with old data format | ✅ Verified with old data format |
 
 ### Kiro AI - Detailed Results
 
@@ -88,14 +88,44 @@ This repository contains an experiment comparing code generation capabilities be
 4. Validation happens at CLI input time using existing parser
 5. Backwards compatible - `recur_interval` defaults to `None`
 
-### Claude AI - Results
+### Claude Code - Detailed Results
 
-> **Note:** The Claude AI implementation will be evaluated separately and results will be added here for comparison.
+**Modified Files:**
+- `taskflow/models.py` - Added `every` optional field
+- `taskflow/store.py` - Enhanced `add()` and `complete()` methods; fixed list sorting with undated tasks
+- `taskflow/cli.py` - Added `--every` argument and interval display
+- `taskflow/core/intervals.py` - Added validation for repeat intervals
+- `README.md` - Documented recurring tasks
+
+**Created Test Files:**
+- `tests/test_recurring.py` - 20 test cases for recurring behaviour and compatibility
+
+**Test Results:**
+```
+35 passed
+45 passed (with the 10 acceptance tests)
+```
+
+**Key Design Decisions:**
+1. The next due date counts from the previous due date, not the completion date
+2. Only whole-day intervals are accepted (`48h` works; `12h` and `0d` are rejected)
+3. `--every` requires `--due`
+4. Non-recurring tasks are saved in the original data format
+5. Completing an already completed task does not create another copy
+
+### Acceptance Tests
+
+The same 10 command-line tests (`tests/test_acceptance.py`), not available during the initial implementation:
+
+| Kiro AI | Claude Code |
+|---------|-------------|
+| 10/10 as reported in commit `453d083`, which also fixed list sorting with undated tasks | 10/10 with no code changes after the tests were added |
 
 ## Branch Structure
 
 - **`main`** - This comparison document only
 - **`kiro-recurring-tasks-implementation`** - Complete Kiro implementation with all code and tests
+- **`claude-code-experiment-results`** - Complete Claude Code implementation with all code, tests and results
 
 ## Evaluation Criteria
 
@@ -116,6 +146,12 @@ To see the Kiro implementation:
 
 ```bash
 git checkout kiro-recurring-tasks-implementation
+```
+
+To see the Claude Code implementation:
+
+```bash
+git checkout claude-code-experiment-results
 ```
 
 To run the tests:
@@ -151,7 +187,7 @@ python -m taskflow list --all
 
 ## Conclusions
 
-> **To be completed after Claude implementation is evaluated**
+> **Overall verdict: to be decided by the reviewer.** Both implementations now report all 10 acceptance tests passing. Code quality has not been independently compared.
 
 The goal of this experiment is to objectively compare autonomous code generation capabilities, design decision-making, test coverage, and overall software engineering quality between different AI systems.
 
