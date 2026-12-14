@@ -273,6 +273,95 @@ Full skeleton listing:
 ```
 </details>
 
+### 2b. How templated, in detail
+
+| Metric | Value |
+|---|---|
+| Utterances whose line template occurs more than once | 783 of 790 (99%) |
+| Near-duplicate template pairs (difflib ratio ≥ 0.8) | 9 |
+| Distinct agent openers (first agent line, slotted) | 12 |
+| Lender names | {'Urban Finance': 13, 'EasyLoan Finance': 15, 'XYZ Collections': 7, 'Axis Collections': 15, 'Prime Capital': 10, 'FinTrust': 13, 'Capital Recoveries': 13, 'ABC Finance': 9} |
+| Loan types | {'Personal Loan': 24, 'Home Loan': 17, 'Vehicle Loan': 18, 'Business Loan': 16, 'Credit Card': 20} |
+
+Agent openers:
+
+| Opener template | Calls |
+|---|---|
+| Hello, am I speaking with <NAME>? | 23 |
+| Good afternoon, is this <NAME>? | 17 |
+| Hello <NAME>, am I speaking with you? | 12 |
+| Good morning, am I speaking with <NAME>? | 9 |
+| Hi, is this <NAME>? | 9 |
+| Hi, looking for <NAME>. | 5 |
+| Good morning, is this <NAME>? | 5 |
+| Hello, is the owner of the house there? | 5 |
+| Hello, is the person who took the loan available? | 5 |
+| Good evening, am I speaking with <NAME>? | 5 |
+| Hello, is this <NAME>? | 3 |
+| Hi, am I speaking with <NAME>? | 2 |
+
+Amount formats in agent/customer text:
+
+| Format | Utterances |
+|---|---|
+| <digits> rupees | 100 |
+| ₹ / Rs / INR prefix | 0 |
+| comma-grouped number | 0 |
+| k / lakh / crore | 0 |
+| spelled-out amount | 0 |
+
+Non-financial numbers (must not be tagged SENSITIVE):
+
+| Kind | Utterances |
+|---|---|
+| DOB-style date (e.g. 5th July 1985) | 32 |
+| bare 4-digit answer (last4) | 35 |
+| customer ID token (CID…) | 5 |
+| 'ending with <digits>' | 1 |
+| day counts ('10 days') | 2 |
+
+### 2c. Would a simple keyword baseline score near-perfect?
+
+| Metric | Value |
+|---|---|
+| Skeletons where the naive keyword verdict is identical for every call | 16 of 16 |
+| Distinct line templates containing a profanity keyword | 13 |
+| Distinct line templates containing a disclosure keyword | 19 |
+| Customer lines with a verification keyword (ID/DOB/verify/account number) | 4 |
+| Calls where a speaker-blind rule would see its FIRST verification keyword in a customer line | 12 |
+
+Customer lines that a speaker-blind verification rule would wrongly treat as verification (fixture E35):
+
+| Customer line template | Count |
+|---|---|
+| Interesting. You didn't ask who I am or for any ID. | 5 |
+| Hold on. You didn't ask for my DOB or account number. | 5 |
+| I refuse to continue until you verify my identity properly. | 5 |
+| You haven't verified anything. How do you know it's me? | 2 |
+
+Naive keyword verdict per skeleton (Y = flagged):
+
+| Skeleton | Calls | Agent profane | Customer profane | Violation | Constant within skeleton |
+|---|---|---|---|---|---|
+| S01 | 17 |  |  |  | True |
+| S02 | 12 |  |  |  | True |
+| S03 | 11 |  |  |  | True |
+| S04 | 9 | Y |  |  | True |
+| S05 | 8 |  | Y |  | True |
+| S06 | 5 | Y |  |  | True |
+| S07 | 5 |  |  | Y | True |
+| S08 | 5 |  |  |  | True |
+| S09 | 5 |  |  | Y | True |
+| S10 | 5 |  |  | Y | True |
+| S11 | 5 |  |  |  | True |
+| S12 | 5 |  | Y |  | True |
+| S13 | 3 |  |  | Y | True |
+| S14 | 2 |  |  | Y | True |
+| S15 | 2 |  | Y |  | True |
+| S16 | 1 | Y |  |  | True |
+
+**Verdict: yes, very likely.** Labels are constant within each skeleton, and the whole dataset contains only 13 profane line templates and 19 disclosure line templates, all using plain English keywords. A regex tuned on this data will fit it almost by construction, so differences between methods will be decided by the few genuinely tricky skeletons (read-out ID, partial city check, third party). This is why a separate HARD set (`data/hard/`) is needed to compare the approaches meaningfully. Errors on the provided data come from skeletons the naive rule misreads, not from wording variation.
+
 ## 3. Language mix
 
 | Metric | Value |

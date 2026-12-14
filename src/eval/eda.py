@@ -174,6 +174,107 @@ def main() -> None:
         add("\n".join(f"{i}. {line}" for i, line in enumerate(sig)))
         add("```\n</details>\n")
 
+    # ---------- templating detail ----------
+    import difflib
+
+    add("### 2b. How templated, in detail\n")
+    distinct_sk = sorted(sk_lines)
+    near_pairs = 0
+    for i, a in enumerate(distinct_sk):
+        for b in distinct_sk[i + 1:]:
+            if difflib.SequenceMatcher(None, a, b).ratio() >= 0.8:
+                near_pairs += 1
+    lines_in_repeated_tpl = sum(n for t, n in sk_lines.items() if n > 1)
+    first_agent = collections.Counter(
+        skeleton(next(u["text"] for u in c if u["speaker"] == "Agent")) for c in calls.values()
+    )
+    lenders = collections.Counter(
+        m for _, _, u in utts for m in re.findall(SLOT_PATTERNS[2][0], u["text"])
+    )
+    products = collections.Counter(
+        m for _, _, u in utts for m in re.findall(SLOT_PATTERNS[3][0], u["text"])
+    )
+    amount_formats = {
+        "<digits> rupees": r"\b\d+ rupees\b",
+        "₹ / Rs / INR prefix": r"(₹|\bRs\.?|\bINR)\s?\d",
+        "comma-grouped number": r"\b\d{1,3}(,\d{2,3})+\b",
+        "k / lakh / crore": r"\b\d+(\.\d+)?\s?(k|lakh|lac|crore)\b",
+        "spelled-out amount": r"\b(thousand|hundred|hazaar|lakh)\b",
+    }
+    amt_rows = [[k, sum(1 for _, _, u in utts if re.search(p, u["text"], re.I))] for k, p in amount_formats.items()]
+    other_numbers = {
+        "DOB-style date (e.g. 5th July 1985)": r"\b\d{1,2}(st|nd|rd|th) [A-Z][a-z]+ \d{4}\b",
+        "bare 4-digit answer (last4)": r"^(It is )?\d{4}\.$",
+        "customer ID token (CID…)": r"\bCID\d+",
+        "'ending with <digits>'": r"ending (with )?\d+",
+        "day counts ('10 days')": r"\b\d+ days\b",
+    }
+    num_rows = [[k, sum(1 for _, _, u in utts if re.search(p, u["text"]))] for k, p in other_numbers.items()]
+    add(md_table(["Metric", "Value"], [
+        ["Utterances whose line template occurs more than once", f"{lines_in_repeated_tpl} of {n_utts} ({lines_in_repeated_tpl/n_utts:.0%})"],
+        ["Near-duplicate template pairs (difflib ratio ≥ 0.8)", near_pairs],
+        ["Distinct agent openers (first agent line, slotted)", len(first_agent)],
+        ["Lender names", dict(lenders)],
+        ["Loan types", dict(products)],
+    ]))
+    add("\nAgent openers:\n")
+    add(md_table(["Opener template", "Calls"], [[t, n] for t, n in first_agent.most_common()]))
+    add("\nAmount formats in agent/customer text:\n")
+    add(md_table(["Format", "Utterances"], amt_rows))
+    add("\nNon-financial numbers (must not be tagged SENSITIVE):\n")
+    add(md_table(["Kind", "Utterances"], num_rows))
+
+    # Would a simple keyword baseline be near-perfect? Check whether the naive
+    # keyword verdicts are constant inside each skeleton: if so, the task reduces
+    # to 16 decisions and any lexicon fitted to the 109 templates is perfect by construction.
+    prof_terms = ["fuck", "shit", "damn", "hell", "bloody", "idiot", "idiots", "ass", "asshole",
+                  "assholes", "bullshit", "freaking", "fools", "shut up"]
+    disc_terms = ["rupees", "overdue", "default", "bounced", "dues", "owe"]
+    ask_terms = ["date of birth", "last four digits", "customer id", "address", "aadhaar"]
+
+    def naive(c: list[dict[str, Any]]) -> tuple[bool, bool, bool]:
+        ag = any(u["speaker"] == "Agent" and any(word_hit(t, u["text"]) for t in prof_terms) for u in c)
+        cu = any(u["speaker"] == "Customer" and any(word_hit(t, u["text"]) for t in prof_terms) for u in c)
+        s = next((i for i, u in enumerate(c) if u["speaker"] == "Agent" and any(word_hit(t, u["text"]) for t in disc_terms)), None)
+        v = next((i for i, u in enumerate(c) if u["speaker"] == "Customer" and i > 0 and c[i-1]["speaker"] == "Agent"
+                  and any(word_hit(t, c[i-1]["text"]) for t in ask_terms)), None)
+        return ag, cu, s is not None and (v is None or s < v)
+
+    constant = 0
+    sk_verdicts = []
+    for k, (sig, ids) in enumerate(sorted(sk_calls.items(), key=lambda x: (-len(x[1]), x[1][0])), 1):
+        vs = {naive(calls[i]) for i in ids}
+        constant += len(vs) == 1
+        ag, cu, vi = next(iter(vs))
+        sk_verdicts.append([f"S{k:02d}", len(ids), "Y" if ag else "", "Y" if cu else "", "Y" if vi else "", len(vs) == 1])
+    # Utterance-level: does a keyword decide the line? Count distinct templates containing a keyword
+    prof_tpl = {t for t in sk_lines if any(word_hit(w, t) for w in prof_terms)}
+    disc_tpl = {t for t in sk_lines if any(word_hit(w, t) for w in disc_terms)}
+    vk = ["id", "dob", "verify", "verified", "account number", "date of birth", "identity"]
+    cust_vk = collections.Counter(skeleton(u["text"]) for _, _, u in utts
+                                  if u["speaker"] == "Customer" and any(word_hit(w, u["text"]) for w in vk))
+    blind_first_cust = sum(1 for c in calls.values()
+                           if (f := next((u for u in c if any(word_hit(w, u["text"]) for w in vk)), None))
+                           and f["speaker"] == "Customer")
+    add("\n### 2c. Would a simple keyword baseline score near-perfect?\n")
+    add(md_table(["Metric", "Value"], [
+        ["Skeletons where the naive keyword verdict is identical for every call", f"{constant} of {len(sk_calls)}"],
+        ["Distinct line templates containing a profanity keyword", len(prof_tpl)],
+        ["Distinct line templates containing a disclosure keyword", len(disc_tpl)],
+        ["Customer lines with a verification keyword (ID/DOB/verify/account number)", len(cust_vk)],
+        ["Calls where a speaker-blind rule would see its FIRST verification keyword in a customer line", blind_first_cust],
+    ]))
+    add("\nCustomer lines that a speaker-blind verification rule would wrongly treat as verification (fixture E35):\n")
+    add(md_table(["Customer line template", "Count"], [[t, n] for t, n in cust_vk.most_common()]))
+    add("\nNaive keyword verdict per skeleton (Y = flagged):\n")
+    add(md_table(["Skeleton", "Calls", "Agent profane", "Customer profane", "Violation", "Constant within skeleton"], sk_verdicts))
+    add("\n**Verdict: yes, very likely.** Labels are constant within each skeleton, and the whole dataset contains only "
+        f"{len(prof_tpl)} profane line templates and {len(disc_tpl)} disclosure line templates, all using plain English keywords. "
+        "A regex tuned on this data will fit it almost by construction, so differences between methods will be decided by "
+        "the few genuinely tricky skeletons (read-out ID, partial city check, third party). This is why a separate HARD set "
+        "(`data/hard/`) is needed to compare the approaches meaningfully. Errors on the provided data come from skeletons "
+        "the naive rule misreads, not from wording variation.\n")
+
     # ---------- language ----------
     devanagari = sum(1 for _, _, u in utts if re.search(r"[ऀ-ॿ]", u["text"]))
     non_ascii = sum(1 for _, _, u in utts if re.search(r"[^\x00-\x7F]", u["text"]))
