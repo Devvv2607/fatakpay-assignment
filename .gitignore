@@ -1,8 +1,0 @@
-.env
-__pycache__/
-*.pyc
-.venv/
-.streamlit/secrets.toml
-data/cache/
-Loan_Collection_Conversations*/
-FatakPay_Final_ClaudeCode_Prompt.md

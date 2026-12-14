@@ -1,4 +1,0 @@
-# Raw speaker label (lowercased, trailing digits stripped) -> canonical speaker.
-agent: [agent, collection agent, collections agent, executive, caller, recovery agent, officer, representative, rep]
-customer: [customer, borrower, client, user, callee, debtor]
-# Anything else (unknown, speaker, ivr, system, ...) -> Unknown: warned and excluded from attribution.

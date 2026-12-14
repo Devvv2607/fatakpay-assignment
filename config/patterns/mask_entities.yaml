@@ -1,4 +1,0 @@
-# Non-PII entity normalization applied before LLM calls, so templated calls share one cached prompt
-# (rate-limit mitigation 2). Lender names are the ones seen in data/raw; products are generic.
-lenders: [Urban Finance, FinTrust, Axis Collections, XYZ Collections, Capital Recoveries, Prime Capital, EasyLoan Finance, ABC Finance]
-product_pattern: '\b(?:personal|home|vehicle|business|gold|car|two[- ]wheeler|education|consumer) loan\b|\bcredit card\b'
