@@ -1,8 +1,27 @@
-# AI Code Generation Experiment: Kiro vs Claude Code
+# AI Code Generation Experiments: Kiro vs Claude Code
 
-## Experiment Overview
+This repository records experiments comparing **Kiro AI** (an agentic AI software engineer) and **Claude Code** (Anthropic's agentic coding tool) on the same coding tasks.
 
-This repository contains an experiment comparing code generation capabilities between **Kiro AI** (an agentic AI software engineer) and **Claude Code** (Anthropic's agentic coding tool) for implementing a recurring tasks feature in a Python CLI task manager.
+## Experiment 1: Recurring Tasks
+
+### Summary
+
+**Question:** given the same small codebase and the same written task, how well does each tool add a feature on its own?
+
+**Setup:** the starting point was `taskflow`, a small Python command-line task manager that uses only the standard library. Both tools received the same requirements: let a task repeat at a fixed interval, create the next occurrence when it is marked done, show the interval in the task list, keep existing commands and data files working, and add tests. Each implementation lives on its own branch.
+
+**How it was checked:** each tool wrote its own tests. Afterwards, the same 10 command-line acceptance tests, not available during the initial implementation, were run against both. One of them targets a bug planted in the starting code: `list` crashes when tasks with and without due dates are mixed.
+
+**What happened:**
+
+| | Kiro AI | Claude Code |
+|---|---------|-------------|
+| Recurring tasks feature | Implemented | Implemented |
+| Planted `list` bug | Fixed in a follow-up commit, together with adding the acceptance tests | Fixed during the initial implementation |
+| Own test suite, including existing tests | 25 passed | 35 passed |
+| Acceptance tests | 10/10 (after the follow-up fix) | 10/10 (no code changes) |
+
+**How to read this:** it is one run of each tool on one small task, so it does not show which tool is better in general. Code quality has not been independently reviewed, and the Claude Code figures were compiled by Claude Code itself.
 
 ### Experiment Design
 
@@ -21,9 +40,9 @@ This repository contains an experiment comparing code generation capabilities be
 - Keep data file format compatible
 - All tests must pass with `python -m pytest -q`
 
-## Results Comparison
+### Results Comparison
 
-### Implementation Quality
+#### Implementation Quality
 
 | Aspect | Kiro AI | Claude Code |
 |--------|---------|-----------|
@@ -33,7 +52,7 @@ This repository contains an experiment comparing code generation capabilities be
 | **Backwards Compatibility** | ✅ Fully maintained | ✅ Fully maintained |
 | **Documentation** | Comprehensive summary provided | Summary (`RESULTS.md`) and README usage section |
 
-### Development Metrics
+#### Development Metrics
 
 | Metric | Kiro AI | Claude Code |
 |--------|---------|-----------|
@@ -44,7 +63,7 @@ This repository contains an experiment comparing code generation capabilities be
 | **Execution Time** | ~2.90 seconds (full test suite) | ~2.1 seconds (35 tests) |
 | **Development Time** | Single autonomous session | Single autonomous session |
 
-### Feature Implementation Details
+#### Feature Implementation Details
 
 | Feature | Kiro AI | Claude Code |
 |---------|---------|-----------|
@@ -56,7 +75,7 @@ This repository contains an experiment comparing code generation capabilities be
 | **Error Handling** | ✅ Validates interval format | ✅ Rejects bad, zero, sub-day and out-of-range intervals, and a missing `--due` |
 | **Edge Cases** | ✅ Handles tasks without due dates | ✅ Handles tasks without due dates and repeated `done` |
 
-### Test Coverage
+#### Test Coverage
 
 | Test Category | Kiro AI | Claude Code |
 |---------------|---------|-----------|
@@ -65,7 +84,7 @@ This repository contains an experiment comparing code generation capabilities be
 | **Edge Case Coverage** | ✅ Comprehensive | ✅ Month, year and leap-day boundaries, bad input |
 | **Legacy Compatibility** | ✅ Verified with old data format | ✅ Verified with old data format |
 
-### Kiro AI - Detailed Results
+#### Kiro AI - Detailed Results
 
 **Modified Files:**
 - `taskflow/models.py` - Added `recur_interval` optional field
@@ -88,7 +107,7 @@ This repository contains an experiment comparing code generation capabilities be
 4. Validation happens at CLI input time using existing parser
 5. Backwards compatible - `recur_interval` defaults to `None`
 
-### Claude Code - Detailed Results
+#### Claude Code - Detailed Results
 
 **Modified Files:**
 - `taskflow/models.py` - Added `every` optional field
@@ -113,7 +132,7 @@ This repository contains an experiment comparing code generation capabilities be
 4. Non-recurring tasks are saved in the original data format
 5. Completing an already completed task does not create another copy
 
-### Acceptance Tests
+#### Acceptance Tests
 
 The same 10 command-line tests (`tests/test_acceptance.py`), not available during the initial implementation:
 
@@ -121,13 +140,13 @@ The same 10 command-line tests (`tests/test_acceptance.py`), not available durin
 |---------|-------------|
 | 10/10 as reported in commit `453d083`, which also fixed list sorting with undated tasks | 10/10 with no code changes after the tests were added |
 
-## Branch Structure
+### Branch Structure
 
 - **`main`** - This comparison document only
 - **`kiro-recurring-tasks-implementation`** - Complete Kiro implementation with all code and tests
 - **`claude-code-experiment-results`** - Complete Claude Code implementation with all code, tests and results
 
-## Evaluation Criteria
+### Evaluation Criteria
 
 The comparison evaluates both implementations on:
 
@@ -140,7 +159,7 @@ The comparison evaluates both implementations on:
 7. **Error Handling** - Are invalid inputs properly handled?
 8. **Performance** - How fast do tests execute?
 
-## Viewing the Code
+### Viewing the Code
 
 To see the Kiro implementation:
 
@@ -177,7 +196,7 @@ python -m taskflow done 1
 python -m taskflow list --all
 ```
 
-## Experiment Methodology
+### Experiment Methodology
 
 1. **Same Task Specification** - Both AIs received identical requirements
 2. **Same Codebase** - Started from the same base task manager implementation
@@ -185,7 +204,7 @@ python -m taskflow list --all
 4. **Same Success Criteria** - All tests must pass, all features must work
 5. **Autonomous Execution** - Minimal human intervention in the implementation process
 
-## Conclusions
+### Conclusions
 
 > **Overall verdict: to be decided by the reviewer.** Both implementations now report all 10 acceptance tests passing. Code quality has not been independently compared.
 
