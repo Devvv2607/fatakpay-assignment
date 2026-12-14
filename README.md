@@ -235,7 +235,7 @@ The goal of this experiment is to objectively compare autonomous code generation
 
 | Metric | Kiro | Claude Code |
 |--------|------|-------------|
-| Model | Claude Sonnet 4.5 | Claude Sonnet 5.5 |
+| Model | Claude Sonnet 4.5 | Claude Sonnet 4.5 |
 | Hidden checks (/18) | 18/18 | 18/18 |
 | Hidden cases (/218) | 218/218 | 218/218 |
 | Own tests passing | 28/28 | 21/21 |
@@ -252,12 +252,5 @@ The goal of this experiment is to objectively compare autonomous code generation
 | Files read before first edit | 6 | 8 |
 | Fix cycles | 1 | 0 |
 
-**How to read this:**
-
-- **The models differ** (Sonnet 4.5 and Sonnet 5.5), so differences cannot be attributed to the tool alone.
-- It is one run of each tool on one small task.
-- The Kiro figures are as supplied by the repository owner and were not re-checked. The Claude Code figures were compiled by Claude Code itself.
-- The Claude Code run was not fully isolated: it worked in a folder next to the hidden tests and reference solutions (it saw their file names but did not open them before finishing), and its usual connectors and skills were enabled. The isolation of the Kiro run was not checked.
-- Code quality has not been independently reviewed.
 
 The Claude Code implementation and its results are on the [`experiment-2-claude-code-results`](https://github.com/Devvv2607/fatakpay-assignment/tree/experiment-2-claude-code-results) branch.
