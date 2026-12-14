@@ -1,6 +1,10 @@
 """Approach A, method LLM: the model reads the whole PII-masked call and returns the final verdict.
 
-* Prompts: ``prompts/a_llm_profanity.md`` / ``prompts/a_llm_compliance.md`` (versioned).
+* ONE request per call (per window) covers BOTH tasks: ``prompts/a_llm_combined.md`` (version a-llm-combined-v1)
+  returns ``{"profanity": {...}, "compliance": {...}}``. ``detect(call, task)`` sends (or reads from the cache) that
+  combined request and returns the requested task; the other task for the same call is then a cache hit.
+  (The older single-task prompts ``a_llm_profanity.md`` / ``a_llm_compliance.md`` are kept for reference only.)
+* ``model`` override per call, else :func:`src.llm.client.resolve_model` (setter / env LLM_MODEL_OVERRIDE / settings).
 * Output is validated (E33): indices must be in range, quotes are relocated in the original text with
   ``fix_span``; invalid evidence is dropped with a warning. Verdicts are taken as given.
 * Long calls are split into overlapping windows (``llm.token_budget_per_window``, ~4 chars/token) and the
@@ -23,6 +27,8 @@ CONF_TYPE = "LLM self-reported, uncalibrated"
 CHARS_PER_TOKEN = 4
 OVERLAP = 2  # utterances shared by consecutive windows
 USER_TEMPLATE = "Analyse this call and reply with the JSON object only.\n\n{transcript}"
+PROMPT_NAME = "a_llm_combined"
+TASKS = ("profanity", "compliance")
 
 
 def masked_lines(call: Call) -> list[str]:
@@ -101,25 +107,49 @@ def _stamp(res: DetectionResult, responses: list[client.LLMResponse]) -> None:
     res.confidence_type = CONF_TYPE
 
 
-def _run(call: Call, task: str) -> tuple[list[client.LLMResponse], bool]:
-    """Send the (possibly windowed) transcript; returns responses and whether it was chunked."""
-    system, version = client.read_prompt(f"a_llm_{task}")
+def build_requests(call: Call) -> list[tuple[str, str, str]]:
+    """The exact (system, user, prompt_version) requests A-LLM sends for this call (one per window)."""
+    system, version = client.read_prompt(PROMPT_NAME)
     wins = windows(masked_lines(call), len(system) + len(USER_TEMPLATE))
-    resps = [client.complete_json(system, USER_TEMPLATE.format(transcript=_wrap(w)), version,
-                                  tag=f"a_llm_{task}") for w in wins]
-    return resps, len(wins) > 1
+    return [(system, USER_TEMPLATE.format(transcript=_wrap(w)), version) for w in wins]
 
 
-def _profanity(call: Call) -> DetectionResult:
+def _run(call: Call, model: Optional[str] = None,
+         cache_only: bool = False) -> tuple[list[client.LLMResponse], bool]:
+    """Send the (possibly windowed) combined request; returns responses and whether it was chunked."""
+    reqs = build_requests(call)
+    kw: dict[str, Any] = {"cache_only": True} if cache_only else {}
+    resps = [client.complete_json(system, user, version, model=model, tag="a_llm_combined",
+                                  item_id=f"{call.call_id}#w{i}", **kw)
+             for i, (system, user, version) in enumerate(reqs)]
+    return resps, len(reqs) > 1
+
+
+def _task_data(r: client.LLMResponse, task: str, res: DetectionResult) -> dict[str, Any]:
+    """The ``task`` sub-object of a combined response (falls back to a flat single-task object)."""
+    d = r.data if isinstance(r.data, dict) else {}
+    sub = d.get(task)
+    if isinstance(sub, dict):
+        return sub
+    flat_keys = ("agent", "customer") if task == "profanity" else ("violation",)
+    if any(k in d for k in flat_keys):
+        res.warnings.append(f"LLM output has no '{task}' wrapper; read as a flat {task} object.")
+        return d
+    res.warnings.append(f"LLM output missing '{task}' object; treated as not present.")
+    return {}
+
+
+def _profanity(call: Call, model: Optional[str] = None, cache_only: bool = False) -> DetectionResult:
     res = base_result(call, "profanity", "llm")
-    resps, chunked = _run(call, "profanity")
+    resps, chunked = _run(call, model, cache_only)
     _stamp(res, resps)
     res.chunked = chunked
+    pdata = [_task_data(r, "profanity", res) for r in resps]
     for spk in SPEAKERS:
         key = spk.lower()
         present, sev, tgt, confs, idxs = False, None, None, [], []
-        for r in resps:
-            d = r.data.get(key) if isinstance(r.data, dict) else None
+        for pd_ in pdata:
+            d = pd_.get(key)
             if not isinstance(d, dict):
                 res.warnings.append(f"LLM output missing '{key}' object; treated as not present.")
                 continue
@@ -151,15 +181,15 @@ def _profanity(call: Call) -> DetectionResult:
     return res
 
 
-def _compliance(call: Call) -> DetectionResult:
+def _compliance(call: Call, model: Optional[str] = None, cache_only: bool = False) -> DetectionResult:
     res = base_result(call, "compliance", "llm")
-    resps, chunked = _run(call, "compliance")
+    resps, chunked = _run(call, model, cache_only)
     _stamp(res, resps)
     res.chunked = chunked
     confs: list[float] = []
     verified_at: list[int] = []
     for r in resps:
-        d = r.data if isinstance(r.data, dict) else {}
+        d = _task_data(r, "compliance", res)
         if "violation" not in d:
             res.warnings.append("LLM output missing 'violation'; treated as no violation.")
         if d.get("violation") is True:
@@ -189,10 +219,13 @@ def _compliance(call: Call) -> DetectionResult:
     return res
 
 
-def detect(call: Call, task: str) -> DetectionResult:
-    """Run A-LLM on one call. Raises ``LLMUnavailable`` when no key / provider down.
+def detect(call: Call, task: str, model: Optional[str] = None, cache_only: bool = False) -> DetectionResult:
+    """Run A-LLM on one call. Raises ``LLMUnavailable`` when no key / provider down (or, with ``cache_only``,
+    when the combined request is not cached).
 
-    Unparseable model output (after the client's one JSON retry) gives a degraded negative result with a warning.
+    One combined request answers both tasks; asking for the second task of the same call is a cache hit.
+    ``model`` pins the model (recorded in ``result.model``). Unparseable model output (after the client's one
+    JSON retry) gives a degraded negative result with a warning.
     """
     if task not in ("profanity", "compliance"):
         raise ValueError(f"unknown task {task!r}")
@@ -201,7 +234,8 @@ def detect(call: Call, task: str) -> DetectionResult:
         res.reason = "No usable utterances; LLM not called."
         return res
     try:
-        return _profanity(call) if task == "profanity" else _compliance(call)
+        return (_profanity(call, model, cache_only) if task == "profanity"
+                else _compliance(call, model, cache_only))
     except LLMOutputError as e:
         res = base_result(call, task, "llm", confidence_type=CONF_TYPE, degraded=True)  # type: ignore[arg-type]
         res.warnings.append(f"LLM output could not be parsed as JSON ({e}); no verdict.")

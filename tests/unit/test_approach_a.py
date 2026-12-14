@@ -143,14 +143,15 @@ def test_a_ml_missing_models_warns(monkeypatch, tmp_path) -> None:
 # ---------------------------------------------------------------- LLM (mocked)
 
 def _fake(raw_by_task: dict[str, str]):
-    """A complete_json replacement that parses ``raw`` like the real client (code fences, prose)."""
+    """A complete_json replacement returning the combined A-LLM object; each task's ``raw`` is parsed like the
+    real client does (code fences, prose)."""
     seen: list[str] = []
 
     def fake(system: str, user: str, prompt_version: str, **kw) -> client.LLMResponse:
         seen.append(user)
-        task = "profanity" if "profanity" in prompt_version else "compliance"
-        raw = raw_by_task[task]
-        return client.LLMResponse(data=extract_json(raw), raw=raw, model="mock", prompt_version=prompt_version,
+        data = {task: extract_json(raw) for task, raw in raw_by_task.items()}
+        raw = "\n".join(raw_by_task.values())
+        return client.LLMResponse(data=data, raw=raw, model=kw.get("model") or "mock", prompt_version=prompt_version,
                                   tokens_in=100, tokens_out=20, latency_ms=5.0, cost_usd=0.0001)
     fake.seen = seen  # type: ignore[attr-defined]
     return fake
@@ -168,7 +169,7 @@ def test_a_llm_e33_malformed_output(monkeypatch) -> None:
     assert [e.idx for e in res.evidence] == [2]
     assert any("invalid line index 99" in w for w in res.warnings)
     assert any("verified_at_idx 42" in w for w in res.warnings)
-    assert res.prompt_version == "a-llm-compliance-v1" and res.model == "mock"
+    assert res.prompt_version == "a-llm-combined-v1" and res.model == "mock"
     assert res.tokens_in == 100 and res.confidence_type == "LLM self-reported, uncalibrated"
     user = fake.seen[0]  # type: ignore[attr-defined]
     assert "<transcript>" in user and "6000" not in user and "Ankit" not in user  # PII masked

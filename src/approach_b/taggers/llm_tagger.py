@@ -132,13 +132,28 @@ def _merge(tags: list[Tag]) -> list[Tag]:
     return sorted(best.values(), key=lambda t: (t.idx, t.span[0] if t.span else 0))
 
 
-def tag(call: Call, only_idx: set[int] | None = None, model: str | None = None) -> tuple[list[Tag], dict[str, Any]]:
+def build_requests(call: Call) -> list[tuple[str, str, str]]:
+    """The exact (system, user, prompt_version) requests B-LLM sends for this call (one per window).
+
+    The cascade sends exactly these too (whole call; filtering to uncertain lines happens after the response),
+    so a cascade run reuses the cached B-LLM responses.
+    """
+    if not call.utterances:
+        return []
+    system, version = client.read_prompt(PROMPT_NAME)
+    return [(system, window_transcript(call, w), version) for w in windows(call)]
+
+
+def tag(call: Call, only_idx: set[int] | None = None, model: str | None = None,
+        cache_only: bool = False) -> tuple[list[Tag], dict[str, Any]]:
     """Tag a call with the LLM.
 
     Args:
         call: the call (the whole call is always sent for context).
-        only_idx: if given, only tags on these utterance indices are accepted (cascade).
-        model: override the configured model.
+        only_idx: if given, only tags on these utterance indices are accepted (cascade). The request itself
+            is identical with or without it (same cache key).
+        model: override the model (else :func:`src.llm.client.resolve_model`).
+        cache_only: serve from the response cache only; a miss raises LLMUnavailable (no request sent).
 
     Returns:
         (tags, info) where info has model, prompt_version, tokens_in/out, latency_ms, cost_usd, chunked, warnings.
@@ -147,7 +162,7 @@ def tag(call: Call, only_idx: set[int] | None = None, model: str | None = None) 
         LLMUnavailable: no key or provider failure.
     """
     system, version = client.read_prompt(PROMPT_NAME)
-    info: dict[str, Any] = {"model": model or settings()["llm"]["model"], "prompt_version": version, "tokens_in": 0,
+    info: dict[str, Any] = {"model": client.resolve_model(model), "prompt_version": version, "tokens_in": 0,
                             "tokens_out": 0, "latency_ms": 0.0, "cost_usd": 0.0, "chunked": False, "warnings": [],
                             "n_windows": 0}
     if not call.utterances:
@@ -157,10 +172,12 @@ def tag(call: Call, only_idx: set[int] | None = None, model: str | None = None) 
     info["n_windows"] = len(wins)
     all_tags: list[Tag] = []
     t0 = time.perf_counter()
-    for w in wins:
+    kw: dict[str, Any] = {"cache_only": True} if cache_only else {}
+    for wi, w in enumerate(wins):
         user = window_transcript(call, w)
         try:
-            resp = client.complete_json(system, user, prompt_version=version, model=model, tag="b_llm_tagger")
+            resp = client.complete_json(system, user, prompt_version=version, model=model, tag="b_llm_tagger",
+                                        item_id=f"{call.call_id}#w{wi}", **kw)
         except LLMOutputError as e:
             info["warnings"].append(f"LLM output unparseable for window {w[0].idx}-{w[-1].idx}: {e}")
             continue

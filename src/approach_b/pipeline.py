@@ -36,9 +36,12 @@ def get_tags(call: Call, method: str, **kw: Any) -> tuple[list[Tag], dict[str, A
         tags, probs = ml_tagger.tag(call, return_probs=True, model=kw.get("ml_model"))
         return tags, {"probs": probs}
     if method == "llm":
-        return llm_tagger.tag(call)
+        extra = {"cache_only": True} if kw.get("cache_only") else {}
+        return llm_tagger.tag(call, model=kw.get("model"), **extra)
     if method == "cascade":
-        return cascade.tag(call, llm_band=kw.get("llm_band"), ml_model=kw.get("ml_model"))
+        extra = {"cache_only": True} if kw.get("cache_only") else {}
+        return cascade.tag(call, llm_band=kw.get("llm_band"), ml_model=kw.get("ml_model"),
+                           use_llm=kw.get("use_llm", True), model=kw.get("model"), **extra)
     raise ValueError(f"unknown method {method!r}")
 
 
@@ -66,7 +69,9 @@ def detect(call: Call, task: str, method: str, **kw: Any) -> DetectionResult:
         call: the cleaned call.
         task: "profanity" | "compliance".
         method: "regex" | "ml" | "llm" | "cascade".
-        **kw: ``ml_model`` (fitted BMLModel, for CV folds), ``llm_band`` (cascade sweep).
+        **kw: ``ml_model`` (fitted BMLModel, for CV folds), ``llm_band`` (cascade sweep),
+            ``use_llm`` (cascade only; False skips the LLM stage, used by the evaluator's ``--no-llm``),
+            ``model`` (LLM model override for llm / cascade), ``cache_only`` (llm / cascade: cached responses only).
 
     Raises:
         LLMUnavailable: method "llm" with no key / provider down (cascade degrades instead).

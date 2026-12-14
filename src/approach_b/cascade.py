@@ -8,6 +8,9 @@
 4. Optional ``abstain_band``: an uncertain utterance whose ML max-probability lies in it adds a
    "needs human review" warning.
 5. If the LLM is unavailable (no key / provider down) the ML tags are kept and ``degraded=True``.
+6. The LLM request is byte-identical to the B-LLM tagger's whole-call request (same model / prompt / masked
+   transcript -> same cache key), so the cascade reuses cached B-LLM responses. With ``cache_only=True`` a cache
+   miss counts as "LLM unavailable" (degraded) and no request is sent.
 """
 from __future__ import annotations
 
@@ -24,7 +27,8 @@ REGEX_KEEP = 0.8
 
 def tag(call: Call, llm_band: Sequence[float] | None = None, abstain_band: Sequence[float] | None = None,
         regex_keep: float = REGEX_KEEP, ml_model: ml_tagger.BMLModel | None = None,
-        use_llm: bool = True) -> tuple[list[Tag], dict[str, Any]]:
+        use_llm: bool = True, model: str | None = None,
+        cache_only: bool = False) -> tuple[list[Tag], dict[str, Any]]:
     """Run the cascade on one call.
 
     Args:
@@ -34,6 +38,8 @@ def tag(call: Call, llm_band: Sequence[float] | None = None, abstain_band: Seque
         regex_keep: regex tags at or above this confidence are final.
         ml_model: a fitted B-ML model (default: the saved model).
         use_llm: set False to skip the LLM stage entirely (counts as not degraded).
+        model: LLM model override (same resolution as B-LLM).
+        cache_only: only reuse cached B-LLM responses; a miss -> degraded, no request.
 
     Returns:
         (tags, info). info: frac_to_llm, n_to_llm, llm_idx, degraded, warnings, plus LLM usage fields.
@@ -69,7 +75,8 @@ def tag(call: Call, llm_band: Sequence[float] | None = None, abstain_band: Seque
         return fixed + ml_keep, info
 
     try:
-        llm_tags, linfo = llm_tagger.tag(call, only_idx=set(uncertain))
+        kw: dict[str, Any] = {"cache_only": True} if cache_only else {}
+        llm_tags, linfo = llm_tagger.tag(call, only_idx=set(uncertain), model=model, **kw)
     except LLMUnavailable as e:
         info["degraded"] = True
         info["warnings"].append(f"LLM unavailable ({e}); cascade kept ML tags for {len(uncertain)} uncertain line(s).")
