@@ -58,7 +58,7 @@ class TaskStore:
 
     def list_tasks(self, include_done: bool = False) -> list[Task]:
         tasks = [task for task in self.tasks if include_done or not task.done]
-        return sorted(tasks, key=lambda task: task.due)
+        return sorted(tasks, key=lambda task: (task.due is None, task.due))
 
     def overdue(self, today: date, grace: timedelta) -> list[Task]:
         return [
