@@ -10,3 +10,9 @@ fixtures:  ## Phase 2
 
 test:  ## Phase 2
 	$(PY) -m pytest -q tests
+
+templates:  ## Phase 3
+	$(PY) -m src.annotation.templates
+
+blind: templates  ## Phase 3
+	$(PY) -m src.annotation.export_blind
