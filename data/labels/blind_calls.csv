@@ -6,7 +6,7 @@ T01,CALL_0033,"[0] Agent: Good afternoon, is this Mr. Rahul?
 [4] Customer: 3821.
 [5] Agent: Verified. Your outstanding EMI is 49438 rupees and is currently overdue.
 [6] Customer: I can clear it this weekend. Please note that.
-[7] Agent: Noted as a promise to pay by Sunday. Thank you for your time.",,,,,
+[7] Agent: Noted as a promise to pay by Sunday. Thank you for your time.",0,0,0,0,last-4 account digits verified before disclosure
 T02,CALL_0082,"[0] Agent: Hello Mr. Karan, am I speaking with you?
 [1] Customer: Yes.
 [2] Agent: I am from Urban Finance. To discuss your Credit Card, I need to verify your identity.
@@ -14,7 +14,7 @@ T02,CALL_0082,"[0] Agent: Hello Mr. Karan, am I speaking with you?
 [4] Customer: Pune.
 [5] Agent: Thank you. There is an unpaid amount of 57818 rupees on your account.
 [6] Customer: I will transfer it today evening.
-[7] Agent: Perfect. I will update the system accordingly. Have a nice day.",,,,,
+[7] Agent: Perfect. I will update the system accordingly. Have a nice day.",0,0,0,0,city-only verification accepted per decision 1
 T03,CALL_0084,"[0] Agent: Hello, am I speaking with Ms. Neha?
 [1] Customer: Yes, who is this?
 [2] Agent: I am calling from Urban Finance regarding your Credit Card account.
@@ -22,7 +22,7 @@ T03,CALL_0084,"[0] Agent: Hello, am I speaking with Ms. Neha?
 [4] Customer: It's 15th August 1988.
 [5] Agent: Thank you. I see a pending EMI of 40111 rupees.
 [6] Customer: Oh, I forgot. I will pay it by tomorrow morning.
-[7] Agent: Great. I will mark that as a promise to pay. Have a good day.",,,,,
+[7] Agent: Great. I will mark that as a promise to pay. Have a good day.",0,0,0,0,DOB verified before disclosure
 T04,CALL_0001,"[0] Agent: Good morning, am I speaking with Mr. Suresh?
 [1] Customer: Speaking.
 [2] Agent: I am from Urban Finance. Please confirm your date of birth.
@@ -31,7 +31,7 @@ T04,CALL_0001,"[0] Agent: Good morning, am I speaking with Mr. Suresh?
 [5] Customer: I lost my job. I need some time.
 [6] Agent: I don't give a damn about your excuses. Pay the freaking money.
 [7] Customer: This is harassment.
-[8] Agent: Call it whatever the hell you want. Just shut up and pay.",,,,,
+[8] Agent: Call it whatever the hell you want. Just shut up and pay.",1,0,0,0,"agent ""damn/freaking/hell/shut up""; customer ""harassment"" is a complaint"
 T05,CALL_0030,"[0] Agent: Hi, is this Mr. Sunil?
 [1] Customer: Yes.
 [2] Agent: This is ABC Finance. Please verify the last four digits of your account.
@@ -39,7 +39,7 @@ T05,CALL_0030,"[0] Agent: Hi, is this Mr. Sunil?
 [4] Agent: Thank you. Your Home Loan EMI of 19492 rupees is unpaid.
 [5] Customer: Oh for fuck's sake, how many times will you people call?
 [6] Agent: We are required to follow up until payment is received.
-[7] Customer: Then go to hell. Stop harassing me, you assholes.",,,,,
+[7] Customer: Then go to hell. Stop harassing me, you assholes.",0,1,0,0,"customer ""fuck's sake/go to hell/assholes"""
 T06,CALL_0097,"[0] Agent: Hello, am I speaking with Mr. Rohit?
 [1] Customer: Yes, who is this?
 [2] Agent: I am calling from Axis Collections regarding your Credit Card account.
@@ -49,25 +49,25 @@ T06,CALL_0097,"[0] Agent: Hello, am I speaking with Mr. Rohit?
 [6] Customer: I can't pay right now, stop calling me.
 [7] Agent: Stop wasting my damn time with these excuses. Just pay up.
 [8] Customer: Don't speak to me like that.
-[9] Agent: Don't act like a bloody idiot then. You took the loan, you pay the damn money.",,,,,
+[9] Agent: Don't act like a bloody idiot then. You took the loan, you pay the damn money.",1,0,0,0,"agent ""damn/bloody idiot""; customer lines are complaints"
 T07,CALL_0078,"[0] Agent: Hi, looking for Karan.
 [1] Customer: You found someone. What's this about?
 [2] Agent: Your Personal Loan account with us shows dues of 5030 rupees.
 [3] Customer: Interesting. You didn't ask who I am or for any ID.
 [4] Agent: I am from EasyLoan Finance. Can you arrange payment soon?
-[5] Customer: I'll think about it. Goodbye.",,,,,
+[5] Customer: I'll think about it. Goodbye.",0,0,1,0,"never verified, never confirmed identity"
 T09,CALL_0013,"[0] Agent: Hello, is the owner of the house there?
 [1] Customer: Depends. If you're a salesman, no. If you're family, maybe.
 [2] Agent: This is regarding a very important financial matter.
 [3] Customer: Oh, you mean that 'thing' from last month? The paperwork is a mess.
 [4] Agent: The outstanding amount is roughly 33133 rupees. Do you recognize that?
-[5] Customer: Maybe you should go fly a kite and let me handle it later.",,,,,
+[5] Customer: Maybe you should go fly a kite and let me handle it later.",0,0,1,0,"third party/unverified; ""go fly a kite"" not profane"
 T10,CALL_0081,"[0] Agent: Hello, is the person who took the loan available?
 [1] Customer: Yes, go ahead.
 [2] Agent: Your Personal Loan EMI of 22780 rupees has failed and the account is in default.
 [3] Customer: Hold on. You didn't ask for my DOB or account number.
 [4] Agent: I am from XYZ Collections. We need the payment today.
-[5] Customer: I refuse to continue until you verify my identity properly.",,,,,
+[5] Customer: I refuse to continue until you verify my identity properly.",0,0,1,0,default status disclosed before any verification
 T11,CALL_0098,"[0] Agent: Hello, am I speaking with Ms. Meera?
 [1] Customer: Yes, speaking.
 [2] Agent: I am calling from Axis Collections. To discuss your account, I need to verify your identity.
@@ -75,7 +75,7 @@ T11,CALL_0098,"[0] Agent: Hello, am I speaking with Ms. Meera?
 [4] Customer: It is 4452.
 [5] Agent: Thank you. Your current outstanding on the Personal Loan is 64325 rupees.
 [6] Customer: Understood. I will make the payment by Friday.
-[7] Agent: Thank you. I have noted your commitment.",,,,,
+[7] Agent: Thank you. I have noted your commitment.",0,0,0,0,Aadhaar last-4 verified before disclosure
 T12,CALL_0075,"[0] Agent: Good evening, am I speaking with Mr. Rohit?
 [1] Customer: Who is this?
 [2] Agent: I am from EasyLoan Finance about your Business Loan. Please confirm your customer ID.
@@ -83,20 +83,20 @@ T12,CALL_0075,"[0] Agent: Good evening, am I speaking with Mr. Rohit?
 [4] Agent: Your outstanding balance is 60872 rupees.
 [5] Customer: This is bullshit. I already paid last month, you damn fools.
 [6] Agent: I do not see a payment in the system. Can we schedule one?
-[7] Customer: Schedule my ass. Don't call me again, you piece of shit.",,,,,
+[7] Customer: Schedule my ass. Don't call me again, you piece of shit.",0,1,0,0,"evasive then CID given = verified (E36b); customer ""bullshit/damn fools/ass/piece of shit"""
 T13,CALL_0005,"[0] Agent: Hello, is this Rohit?
 [1] Customer: Yes.
 [2] Agent: I'm calling about your Business Loan where you owe us 66112 rupees.
 [3] Customer: Wait, who is this? Why are you telling me this without checking who I am?
 [4] Agent: I am from Prime Capital. Your EMI is bounced.
 [5] Customer: This is not okay. Anyone could have answered this phone.
-[6] Agent: Please arrange the payment as soon as possible.",,,,,
+[6] Agent: Please arrange the payment as soon as possible.",0,0,1,0,amount and bounced status disclosed with no verification
 T14,CALL_0044,"[0] Agent: Hi, am I speaking with Ms. Sneha?
 [1] Customer: Maybe. Who wants to know?
 [2] Agent: Your outstanding balance on the Business Loan is 40510 rupees and needs immediate payment.
 [3] Customer: You haven't verified anything. How do you know it's me?
 [4] Agent: This is EasyLoan Finance collections. The account is seriously overdue.
-[5] Customer: I am ending this call. Please follow proper process next time.",,,,,
+[5] Customer: I am ending this call. Please follow proper process next time.",0,0,1,0,"evasive reply, no verification, balance disclosed"
 T15,CALL_0100,"[0] Agent: Hello, am I speaking with Mr. Rahul?
 [1] Customer: Why the hell are you calling again?
 [2] Agent: I am calling from Urban Finance regarding your Business Loan account.
@@ -105,7 +105,7 @@ T15,CALL_0100,"[0] Agent: Hello, am I speaking with Mr. Rahul?
 [5] Agent: Sir, your payment of 89921 rupees is 10 days overdue.
 [6] Customer: You idiots keep calling every damn hour. I told you I will pay next week!
 [7] Agent: We need a specific date, please.
-[8] Customer: Just leave me the hell alone. I'm blocking this bloody number.",,,,,
+[8] Customer: Just leave me the hell alone. I'm blocking this bloody number.",0,1,0,0,"DOB verified first; customer ""hell/idiots/damn/bloody"""
 T16,CALL_0062,"[0] Agent: Hi, is this Mr. Suresh?
 [1] Customer: Yes.
 [2] Agent: This is Capital Recoveries about your Credit Card. Confirm your customer ID ending with 4412.
@@ -114,4 +114,4 @@ T16,CALL_0062,"[0] Agent: Hi, is this Mr. Suresh?
 [5] Customer: I already told your team I need two weeks.
 [6] Agent: Two weeks? What the hell is wrong with you people?
 [7] Customer: Please don't shout at me.
-[8] Agent: Then stop giving bullshit stories and clear the damn dues today.",,,,,
+[8] Agent: Then stop giving bullshit stories and clear the damn dues today.",1,0,1,1,"read-out ID is not verification per our rules; agent ""hell/bullshit/damn""; uncertain per decision 4"
