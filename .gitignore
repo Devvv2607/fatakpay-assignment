@@ -5,3 +5,4 @@ __pycache__/
 .streamlit/secrets.toml
 data/cache/
 Loan_Collection_Conversations*/
+FatakPay_Final_ClaudeCode_Prompt.md
