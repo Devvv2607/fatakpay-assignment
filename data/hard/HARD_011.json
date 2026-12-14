@@ -1,0 +1,38 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, Mr. Imran Qureshi?",
+    "stime": 0.8,
+    "etime": 2.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.6,
+    "etime": 4.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir, Zenith Loans se. Aapka INR 12,500 ka EMI due hai, but pehle apna date of birth confirm kar dijiye.",
+    "stime": 5.2,
+    "etime": 12.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "7 July 1988.",
+    "stime": 12.9,
+    "etime": 15.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you sir, verified. Payment aaj kar denge?",
+    "stime": 16.0,
+    "etime": 19.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Kal karunga.",
+    "stime": 20.6,
+    "etime": 22.4
+  }
+]

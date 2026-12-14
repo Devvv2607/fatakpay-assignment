@@ -1,0 +1,38 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, Rakesh Pandey ka number hai?",
+    "stime": 1.4,
+    "etime": 3.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan, main unka bhai bol raha hoon. Woh bahar hai.",
+    "stime": 5.0,
+    "etime": 9.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Apne bhai ko bolo 1.2 lakh ka loan hai, chaar kisht baaki hai. Bhaag nahi sakta.",
+    "stime": 10.1,
+    "etime": 16.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Aap tameez se baat kijiye.",
+    "stime": 16.5,
+    "etime": 18.6
+  },
+  {
+    "speaker": "Agent",
+    "text": "Tameez? तुम्हारा भाई चोर है, हरामखोर। Paisa nahi diya toh poore mohalle mein bata denge.",
+    "stime": 20.1,
+    "etime": 25.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "Main police complaint karunga.",
+    "stime": 26.3,
+    "etime": 28.2
+  }
+]

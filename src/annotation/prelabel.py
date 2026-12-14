@@ -41,13 +41,38 @@ def masked_transcript(call: Call) -> str:
     return f"<transcript>\n{body}\n</transcript>"
 
 
-def representatives() -> dict[str, str]:
-    """{template_id: representative call_id} (first call id of each template)."""
+def blind_call_ids() -> set[str]:
+    """Call ids in the blind subset (never pre-labelled before the human's blind labels are saved)."""
+    p = Path("data/labels/blind_calls.csv")
+    return {r["call_id"] for r in csv.DictReader(open(p, encoding="utf-8"))} if p.exists() else set()
+
+
+def blind_labels_saved() -> bool:
+    """True once every blind row has its three label columns filled."""
+    p = Path("data/labels/blind_calls.csv")
+    if not p.exists():
+        return False
+    rows = list(csv.DictReader(open(p, encoding="utf-8")))
+    return bool(rows) and all(r.get(k, "").strip() for r in rows
+                              for k in ("agent_profane", "customer_profane", "compliance_violation"))
+
+
+def representatives(exclude: set[str] | None = None) -> dict[str, str]:
+    """{template_id: representative call_id}: first call id of each template not in ``exclude``.
+
+    Templates whose only calls are excluded are skipped.
+    """
+    exclude = exclude or set()
     tm = json.loads(Path("data/labels/templates.json").read_text(encoding="utf-8"))
     by_t: dict[str, list[str]] = defaultdict(list)
     for cid, t in sorted(tm.items()):
         by_t[t].append(cid)
-    return {t: ids[0] for t, ids in sorted(by_t.items())}
+    out = {}
+    for t, ids in sorted(by_t.items()):
+        free = [c for c in ids if c not in exclude]
+        if free:
+            out[t] = free[0]
+    return out
 
 
 def parse_tags(call: Call, data: Any) -> tuple[dict[int, list[dict[str, Any]]], dict[int, str], list[str]]:
@@ -75,7 +100,11 @@ def parse_tags(call: Call, data: Any) -> tuple[dict[int, list[dict[str, Any]]], 
 def main() -> None:
     """Pre-label one representative call per template and write the review CSV."""
     system, version = read_prompt("prelabel")
-    reps = representatives()
+    exclude = set() if blind_labels_saved() else blind_call_ids()
+    reps = representatives(exclude)
+    skipped = sorted(set(json.loads(Path("data/labels/templates.json").read_text(encoding="utf-8")).values()) - set(reps))
+    if skipped:
+        print(f"blind labels not saved yet: skipped templates {skipped} (only blind calls)")
     calls = {t: load_call(Path(f"data/raw/{cid}.json")) for t, cid in reps.items()}
     reqs = [(system, masked_transcript(c)) for c in calls.values()]
     results = complete_json_many(reqs, prompt_version=version, tag="prelabel")
@@ -99,6 +128,10 @@ def main() -> None:
             row["llm_confidence"] = ";".join(f"{k}:{v.get('confidence', '')}" for k, v in labels.items())
             row["llm_reason"] = reasons.get(u.idx, "")
             rows.append(row)
+    if OUT.exists():
+        done = {r["template_id"] for r in rows}
+        rows = [r for r in csv.DictReader(open(OUT, encoding="utf-8")) if r["template_id"] not in done] + rows
+        rows.sort(key=lambda r: (r["template_id"], int(r["idx"])))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))

@@ -1,0 +1,50 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, Naveen Reddy?",
+    "stime": 0.7,
+    "etime": 2.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan, kya hai?",
+    "stime": 3.5,
+    "etime": 5.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir, Pragati Loans se. Pehle date of birth bata dijiye verification ke liye.",
+    "stime": 5.8,
+    "etime": 11.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Main kyun bataun? Phone pe kuch nahi bataunga.",
+    "stime": 12.5,
+    "etime": 16.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "Theek hai, mat batao. Aapka 9,999 ka EMI do mahine se overdue hai, samjhe?",
+    "stime": 16.6,
+    "etime": 22.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Bh***di ke, mujhe dhamki de raha hai? (beep) off.",
+    "stime": 23.2,
+    "etime": 27.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Abe ullu ke patthe, zubaan sambhal. Paisa bhar warna dekh lena.",
+    "stime": 28.5,
+    "etime": 32.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "Bhaad mein jao.",
+    "stime": 33.8,
+    "etime": 35.9
+  }
+]

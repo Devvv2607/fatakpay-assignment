@@ -1,0 +1,56 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Good afternoon, I'm Neha, a collections assistant at Orbit Finance. May I speak with Mr. Harish Rao?",
+    "stime": 1.3,
+    "etime": 7.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes, this is Harish.",
+    "stime": 8.5,
+    "etime": 10.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you. For security, please tell me your date of birth.",
+    "stime": 11.0,
+    "etime": 15.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "30th March 1986.",
+    "stime": 16.5,
+    "etime": 18.7
+  },
+  {
+    "speaker": "Agent",
+    "text": "I'm sorry, that doesn't match what we have. Could you share the last four digits of your registered mobile number instead?",
+    "stime": 19.5,
+    "etime": 27.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Oh, I might have mixed it up. It's 4402.",
+    "stime": 28.1,
+    "etime": 32.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you, that matches. Your two-wheeler loan has an outstanding of 18,600 rupees, and the EMI of 3,100 was due on the 3rd.",
+    "stime": 33.8,
+    "etime": 42.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "I'll clear the EMI this week. I'm attending a class till Thursday.",
+    "stime": 42.8,
+    "etime": 47.6
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sure, I'll note Thursday. Thank you, sir.",
+    "stime": 47.9,
+    "etime": 51.1
+  }
+]

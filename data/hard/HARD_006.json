@@ -1,0 +1,50 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, kya Ritu Sharma ji line pe hain?",
+    "stime": 1.0,
+    "etime": 4.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan, main hi hoon.",
+    "stime": 5.4,
+    "etime": 7.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Madam, Lakshmi Microfin se call hai. Pehle apni janam tithi bata dijiye.",
+    "stime": 8.0,
+    "etime": 12.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "12 June 1990.",
+    "stime": 13.8,
+    "etime": 15.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Madam, yeh hamare record se match nahi ho raha. Khair, aapka 4,500 ka EMI overdue ho gaya hai.",
+    "stime": 16.6,
+    "etime": 23.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "Kya? Maine toh pichle hafte pay kiya tha.",
+    "stime": 23.7,
+    "etime": 26.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Record mein nahi dikh raha madam. Receipt WhatsApp kar dijiye.",
+    "stime": 27.4,
+    "etime": 31.6
+  },
+  {
+    "speaker": "Customer",
+    "text": "Thik hai, bhejti hoon.",
+    "stime": 32.8,
+    "etime": 35.0
+  }
+]

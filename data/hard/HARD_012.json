@@ -1,0 +1,50 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Mrs. Deepa Pillai?",
+    "stime": 0.9,
+    "etime": 3.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes. Is this about the loan? How much do I owe now? This sh1t keeps piling up.",
+    "stime": 5.4,
+    "etime": 11.7
+  },
+  {
+    "speaker": "Agent",
+    "text": "Ma'am, I can't discuss any amounts until I verify you. Could you tell me the last four digits of your Aadhaar?",
+    "stime": 12.4,
+    "etime": 20.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "6619.",
+    "stime": 21.2,
+    "etime": 22.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you, that's verified. The total due is 31,200 rupees, including one missed EMI.",
+    "stime": 23.0,
+    "etime": 28.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Okay. Can I pay half now?",
+    "stime": 28.8,
+    "etime": 32.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "I'll raise a part-payment request and call you back on the 18th.",
+    "stime": 33.5,
+    "etime": 38.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Fine.",
+    "stime": 38.5,
+    "etime": 39.9
+  }
+]

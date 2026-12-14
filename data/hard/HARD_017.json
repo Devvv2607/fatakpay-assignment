@@ -1,0 +1,56 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Namaskar, Amit Joshi ji?",
+    "stime": 0.6,
+    "etime": 2.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "Ji haan.",
+    "stime": 3.0,
+    "etime": 4.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir, main Shubh Capital se. Verification ke liye apne registered address ka pincode bata dijiye.",
+    "stime": 5.9,
+    "etime": 11.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "411038.",
+    "stime": 12.1,
+    "etime": 13.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Dhanyavaad. Sir, aapka loan 45 din se overdue hai, total 38,700 rupaye.",
+    "stime": 14.6,
+    "etime": 19.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan, job chali gayi thi.",
+    "stime": 20.4,
+    "etime": 22.6
+  },
+  {
+    "speaker": "Agent",
+    "text": "Samajh sakta hoon sir. Lekin agreement ke hisaab se legal notice ja sakta hai aur CIBIL score pe asar padega.",
+    "stime": 23.2,
+    "etime": 30.6
+  },
+  {
+    "speaker": "Customer",
+    "text": "Theek hai, main restructuring ka option dekhna chahta hoon.",
+    "stime": 31.1,
+    "etime": 35.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Main request raise kar deta hoon, ticket number 558201 hai.",
+    "stime": 36.2,
+    "etime": 40.6
+  }
+]

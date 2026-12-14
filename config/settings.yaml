@@ -21,8 +21,9 @@ cascade:
 
 llm:
   provider: groq
-  model: llama-3.3-70b-versatile
-  fallback_model: llama-3.1-8b-instant
+  model: openai/gpt-oss-120b          # llama-3.3-70b-versatile not available to this key (2026-12-14)
+  fallback_model: openai/gpt-oss-20b
+  reasoning_effort: low
   temperature: 0
   max_concurrency: 4
   token_budget_per_window: 6000
@@ -30,8 +31,10 @@ llm:
 app:
   max_upload_mb: 5
 
-# USD per 1M tokens (Groq public list price, checked 2026-12-14; update if pricing changes).
-# Costs in reports = measured tokens x these prices.
+# USD per 1M tokens. Cost per 1,000 calls = 1000 x (mean tokens_in x input + mean tokens_out x output) / 1e6,
+# using MEASURED mean tokens per call (reasoning tokens are billed as output).
 llm_pricing:
-  llama-3.3-70b-versatile: {input: 0.59, output: 0.79}
-  llama-3.1-8b-instant: {input: 0.05, output: 0.08}
+  openai/gpt-oss-120b: {input: 0.33, output: 0.71}
+  openai/gpt-oss-20b: {input: 0.17, output: 0.36}
+llm_pricing_source: "groq.com/pricing (reported change on 2026-12-01), relayed by the user; pending the user's confirmation in the Groq console"
+llm_pricing_checked: "2026-12-14"

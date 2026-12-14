@@ -1,0 +1,50 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, Deepak Rawat ji?",
+    "stime": 0.5,
+    "etime": 2.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan.",
+    "stime": 3.1,
+    "etime": 4.3
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir, Kavach Finance se. Apni date of birth confirm kar dijiye please.",
+    "stime": 5.1,
+    "etime": 9.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "Pandrah March, unnees sau nabbe.",
+    "stime": 11.1,
+    "etime": 13.3
+  },
+  {
+    "speaker": "Agent",
+    "text": "Dhanyavaad sir. Aapka 3,750 ka EMI is mahine bounce ho gaya.",
+    "stime": 13.8,
+    "etime": 18.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Saala har mahine ka yahi natak hai. Tum log ch***ya bana rahe ho, bank ne paisa kaata tha.",
+    "stime": 18.3,
+    "etime": 25.3
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir, main check karwa deta hoon. Bank statement bhej dijiye.",
+    "stime": 26.3,
+    "etime": 30.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan, bhejta hoon.",
+    "stime": 31.8,
+    "etime": 33.5
+  }
+]

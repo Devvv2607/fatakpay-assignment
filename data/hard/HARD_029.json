@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hi, Ms. Lavanya Reddy?",
+    "stime": 1.2,
+    "etime": 3.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes, who is this?",
+    "stime": 4.3,
+    "etime": 6.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Ma'am, Anika from Coral Finance. Just a reminder that your account is 32 days past due.",
+    "stime": 7.9,
+    "etime": 14.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "I'll clear it within three days, my salary comes on Friday.",
+    "stime": 15.7,
+    "etime": 20.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Okay ma'am, please do. Thank you.",
+    "stime": 21.6,
+    "etime": 24.1
+  }
+]

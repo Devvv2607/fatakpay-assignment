@@ -1,0 +1,38 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, Sunita Kamble ji? Main Grihshakti Housing Credit se Pooja bol rahi hoon.",
+    "stime": 0.5,
+    "etime": 5.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan, Sunita. Kitna EMI hai is baar? Mujhe yaad nahi.",
+    "stime": 6.6,
+    "etime": 10.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Ma'am, bataungi, bas pehle aapke registered address ka pincode confirm kar dijiye.",
+    "stime": 11.5,
+    "etime": 16.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Abhi yaad nahi aa raha, naya ghar liya hai. Baad mein call karna.",
+    "stime": 17.2,
+    "etime": 22.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "Oh damn, sorry ma'am, system hang ho gaya tha. Koi baat nahi, main kal 11 baje call karti hoon. Tab tak details share nahi kar sakti.",
+    "stime": 23.2,
+    "etime": 32.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "Theek hai, kal karna.",
+    "stime": 33.4,
+    "etime": 35.8
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hi, is this Mr. Aditya Kulkarni?",
+    "stime": 0.7,
+    "etime": 3.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes, speaking.",
+    "stime": 4.8,
+    "etime": 6.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "This is Rohan from Pinnacle Fincorp. Could you confirm your date of birth for verification?",
+    "stime": 6.7,
+    "etime": 12.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Sure, 22nd November 1993.",
+    "stime": 12.5,
+    "etime": 14.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you, Mr. Kulkarni.",
+    "stime": 16.5,
+    "etime": 18.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "Actually I'm driving, let me give the phone to my colleague, he handles my payments.",
+    "stime": 19.0,
+    "etime": 24.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "Hello, I'm Sameer, his colleague. Tell me what's pending.",
+    "stime": 25.3,
+    "etime": 28.7
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sure, sir. His EMI of 9,450 rupees for November is unpaid and there is a late fee of 590.",
+    "stime": 29.9,
+    "etime": 36.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "Okay, I'll ask him to transfer it tonight.",
+    "stime": 37.3,
+    "etime": 41.0
+  }
+]

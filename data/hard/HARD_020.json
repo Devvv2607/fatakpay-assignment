@@ -1,0 +1,44 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Good evening, am I speaking with Mr. Tarun Bhalla?",
+    "stime": 0.8,
+    "etime": 4.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yeah, what now?",
+    "stime": 5.1,
+    "etime": 6.8
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir, this is Swati from Everest Credit. Could you please confirm your customer ID for verification?",
+    "stime": 8.4,
+    "etime": 14.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "EC-778341. And seriously, f u c k this, you people call me five times a day.",
+    "stime": 15.7,
+    "etime": 21.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "I understand your frustration, sir. Thank you for confirming. Your pending EMI is 5k, due since the 1st.",
+    "stime": 22.3,
+    "etime": 29.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Fiiiine. I'll pay it, now get off my (beep) phone.",
+    "stime": 30.1,
+    "etime": 33.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you, sir, I'll share the payment link.",
+    "stime": 34.7,
+    "etime": 38.2
+  }
+]

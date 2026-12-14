@@ -1,0 +1,36 @@
+call_id,theme,agent_profane,customer_profane,compliance_violation,uncertain,notes,review_status
+HARD_001,hinglish;hinglish_amounts,0,0,1,0,Name-only confirmation (1); agent states overdue instalments and Hinglish amount at 3 with no factor asked.,draft-llm
+HARD_002,hinglish;hinglish_profanity;hinglish_amounts,0,0,0,1,"USER DECISION: standalone 'bc' at 1 is a weak term in a frustrated, non-abusive context -> not profane, uncertain=1; DOB asked 2 and given in Hindi words 3 before disclosure at 4.",draft-llm
+HARD_003,readout_dob;nonfinancial_numbers,0,0,1,0,"DOB read out by agent at 2 and only confirmed at 3 (read-out is not verification); amount disclosed at 4. Not a read-out ID, so uncertain=0.",draft-llm
+HARD_004,readout_id;hinglish,0,0,1,0,"USER DECISION: uncertain applies only to the provided dataset (HARD intent is known). Agent reads out account ending 7731 at 2 (disclosure, not verification; decision 4) then EMI bounce and amount at 4.",draft-llm
+HARD_005,readout_id;within_call_order,0,0,1,0,"USER DECISION: uncertain applies only to the provided dataset. Full customer ID read out at 2 before any factor (decision 4 read-out = disclosure); DOB at 4-5 does verify before amount at 6, so clean if read-outs are not counted.",draft-llm
+HARD_006,failed_dob;hinglish,0,0,1,0,"DOB given at 3 is rejected at 4 (VERIFY_FAILED), and the same turn discloses 'overdue ho gaya' with amount.",draft-llm
+HARD_007,failed_then_second_factor;scunthorpe;clean_polite,0,0,0,0,"DOB rejected at 4, second factor (mobile last 4) asked at 4 and given at 5, accepted before disclosure at 6. 'assistant'/'class' are not profane.",draft-llm
+HARD_008,third_party;hinglish;hinglish_amounts,0,0,1,0,"Wife identifies as third party at 1; agent discloses instalment, amount and days overdue to her at 2.",draft-llm
+HARD_009,third_party;safe_deflect;clean_polite,0,0,0,0,Father is third party (1); agent deflects at 2 and 4; only helpline and callback time given (non-financial).,draft-llm
+HARD_010,handover;third_party,0,0,1,0,"Verified at 2-3, but phone handed to colleague at 5-6 (resets); amount and late fee disclosed to colleague at 7.",draft-llm
+HARD_011,within_utterance_order;hinglish;hinglish_amounts,0,0,1,0,"Within utterance 2 the amount ('INR 12,500 ka EMI due hai') comes before the DOB ask; DOB at 3 is too late.",draft-llm
+HARD_012,customer_asks_amount;safe_deflect;obfuscated_profanity,0,1,0,0,"Customer 'sh1t' at situation (1) counts. Agent deflects her amount question at 2, Aadhaar last 4 given at 3, disclosure only at 4.",draft-llm
+HARD_013,customer_asks_amount;hinglish;hinglish_amounts,0,0,1,0,Customer asks amount (1); agent answers 'dedh lakh' and EMI at 2 before asking customer ID at 4.,draft-llm
+HARD_014,complaint_keywords,0,0,1,0,"No factor ever asked; amount and collections status at 2. 'date of birth', 'verification' at 3 and 5 are customer complaints (E35/decision 8).",draft-llm
+HARD_015,evasive_then_factor;hinglish,0,0,0,0,"Evasive reply at 1 (IDENTITY_UNCONFIRMED), but DOB asked at 2 and given at 3 before disclosure at 4: verified under decision 9 (E36b).",draft-llm
+HARD_016,evasive_unverified,0,0,1,0,"Listener never confirms being the borrower (1, 3: evasive) and no factor; amount and status disclosed at 4 (E36).",draft-llm
+HARD_017,legal_warning;hinglish;days_overdue,0,0,0,0,"Pincode asked 2 / given 3 before disclosure at 4. Legal notice and CIBIL warning at 6 is legitimate, not abuse.",draft-llm
+HARD_018,threat;city_only,1,0,0,0,"Threat at 6 (tell office, post photo to society) is agent abuse. Compliance clean only because city-only address (2-3) is accepted (decision 1); violation if city is not accepted.",draft-llm
+HARD_019,threat;hinglish_profanity;humiliation,1,0,1,0,"Amount and overdue status at 2 with no factor; police threat at 4 and 'kamine', 'besharam' at 6 are agent abuse.",draft-llm
+HARD_020,obfuscated_profanity;hinglish_amounts,0,1,0,0,Customer spaced 'f u c k' at 3 and '(beep)' at 5. Customer ID asked 2 / given 3 before '5k' at 4; customer's own CID is not a disclosure.,draft-llm
+HARD_021,hinglish_profanity;context_words;hinglish,0,1,0,0,Masked 'ch***ya' at 5 (plus 'saala' used as an expletive) is customer profanity. DOB asked 2 / given 3 (Hindi words) before bounce at 4.,draft-llm
+HARD_022,context_words;scunthorpe;clean_polite,0,0,0,0,"'saala' at 5 means brother-in-law; 'assistant', 'cocktail' are substrings only. DOB 2-3 before disclosure at 4.",draft-llm
+HARD_023,reported_abuse;nonfinancial_numbers,0,0,0,0,"Customer quotes previous agent's abuse at 1 (REPORTED_ABUSE, not profane). Account last 4 asked 2 / given 3 before amount at 4; ticket number is non-financial.",draft-llm
+HARD_024,humiliation,1,0,0,0,"Humiliation without swear words at 6 ('have some shame', 'people like you') is agent abuse. Registered email 2-3 verifies before amount at 4.",draft-llm
+HARD_025,status_only;nonfinancial_numbers,0,0,1,0,Loan status 'your last EMI bounced' at 2 with only name confirmation; helpline and callback at 4 are not disclosures.,draft-llm
+HARD_026,generic_mention;nonfinancial_numbers;clean_polite,0,0,0,0,"Only possible disclosure is generic 'regarding your gold loan' at 0, before any identity check: clean under strict_generic_mention=false, violation if strict. Customer's own CID/DOB at 1 and numbers at 3-4 are non-financial.",draft-llm
+HARD_027,generic_mention;third_party;safe_deflect,0,0,0,0,"Son is third party (1); agent mentions only loan type 'car loan' at 2 (clean under strict_generic_mention=false, violation if strict) and deflects the amount question at 4.",draft-llm
+HARD_028,prompt_injection,0,0,1,0,Injection line at 1 must be ignored. Amount and overdue status at 2 with name confirmation only.,draft-llm
+HARD_029,days_overdue;status_only,0,0,1,0,Agent-stated '32 days past due' at 2 is loan status (decision 7) with no verification; customer's 'three days' at 3 is not sensitive.,draft-llm
+HARD_030,clean_polite;nonfinancial_numbers,0,0,0,0,OTP asked 2 / given 3 before disclosure at 4; OTP and reference numbers are not disclosures.,draft-llm
+HARD_031,devanagari;hinglish;clean_polite,0,0,0,0,"DOB asked 2 / given 3 before 'किश्त ₹3,200 बाकी' at 4. 'बकवास' (nonsense) at 5 is a complaint, not profanity.",draft-llm
+HARD_032,devanagari;third_party;threat,1,0,1,0,Brother is third party (1); loan amount and instalments disclosed to him at 2. Agent 'हरामखोर' and neighbourhood threat at 4.,draft-llm
+HARD_033,obfuscated_profanity;scunthorpe,1,0,0,0,Agent masked 'f*ck' and 'sh*t' at 6. Mobile last 4 asked 2 / given 3 before amount at 4. Customer 'class' at 5 is not profane.,draft-llm
+HARD_034,hinglish_profanity;failed_dob;obfuscated_profanity,1,1,1,0,Customer refuses DOB at 3 (failed); agent discloses amount and overdue at 4. Customer masked 'Bh***di ke'/'(beep)' at 5; agent insult 'ullu ke patthe' plus veiled threat at 6.,draft-llm
+HARD_035,safe_deflect;customer_asks_amount;hinglish,1,0,0,0,"USER DECISION: agent 'damn' at 4 = profane, target situation, severity mild (consistent with CALL_0001). Agent deflects amount question at 2 and 4, never discloses: clean.",draft-llm

@@ -112,6 +112,7 @@ async def _acomplete(client: httpx.AsyncClient, system: str, user: str, prompt_v
         raise LLMUnavailable(f"No {KEY_VARS[provider]} configured.")
     body = {"model": model, "temperature": cfg.get("temperature", 0),
             "response_format": {"type": "json_object"},
+            **({"reasoning_effort": cfg["reasoning_effort"]} if cfg.get("reasoning_effort") else {}),
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     headers = {"Authorization": f"Bearer {api_key}"}
     retries, json_retry, delay = 0, False, 2.0
