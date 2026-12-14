@@ -29,3 +29,9 @@ llm:
 
 app:
   max_upload_mb: 5
+
+# USD per 1M tokens (Groq public list price, checked 2026-12-14; update if pricing changes).
+# Costs in reports = measured tokens x these prices.
+llm_pricing:
+  llama-3.3-70b-versatile: {input: 0.59, output: 0.79}
+  llama-3.1-8b-instant: {input: 0.05, output: 0.08}

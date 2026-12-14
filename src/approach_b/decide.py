@@ -142,6 +142,7 @@ class ComplianceDecision:
     first_disclosure: Optional[int]
     reason: str
     notes: list[str]
+    flags: list[str] = field(default_factory=list)  # e.g. "unknown_factor", for error analysis
 
 
 def factor_accepted(factor: Optional[str], cfg: dict[str, Any]) -> bool:
@@ -163,8 +164,10 @@ def decide_compliance(call: Call, tags: list[Tag], cfg: Optional[dict[str, Any]]
       * UNVERIFIED -> VERIFYING on agent VERIFY_ASK.
       * Customer VERIFY_GIVEN (accepted factor, identity not blocked, not an answer to a read-out)
         is pending until the next agent turn; it becomes VERIFIED unless that turn has VERIFY_FAILED.
-      * VERIFY_FAILED, THIRD_PARTY -> UNVERIFIED. THIRD_PARTY / IDENTITY_UNCONFIRMED block verification
-        until NAME_CONFIRMED.
+      * VERIFY_FAILED, THIRD_PARTY -> UNVERIFIED. THIRD_PARTY blocks verification until NAME_CONFIRMED.
+      * IDENTITY_UNCONFIRMED (evasive reply) does not verify, but does NOT block: a knowledge factor
+        answered later still verifies (user override of A3, fixtures E36 / E36b).
+      * A factor the tagger could not name is accepted, with a warning flag ``unknown_factor``.
       * READOUT_CONFIRM: the customer's "yes" to a read-out never verifies (PII-exposure note).
       * Any agent SENSITIVE span while not VERIFIED is a violation; once violated, always violated.
       * Generic loan-type mentions (SENSITIVE with attrs.generic) count only if ``strict_generic_mention``.
@@ -180,6 +183,7 @@ def decide_compliance(call: Call, tags: list[Tag], cfg: Optional[dict[str, Any]]
     asked_factor: Optional[str] = None
     readout_pending = False
     blocked = False
+    flags: list[str] = []
     verified_at: Optional[int] = None
     first_disclosure: Optional[int] = None
     violations: list[Evidence] = []
@@ -227,6 +231,10 @@ def decide_compliance(call: Call, tags: list[Tag], cfg: Optional[dict[str, Any]]
                 elif not factor_accepted(factor, cfg):
                     notes.append(f"Line {u.idx}: partial factor '{factor}' not accepted.")
                 elif state != VERIFIED:
+                    if factor in (None, "", "unspecified"):
+                        notes.append(f"Line {u.idx}: identity factor not identified; accepted (unknown_factor).")
+                        if "unknown_factor" not in flags:
+                            flags.append("unknown_factor")
                     pending_factor, pending_idx = factor or "unspecified", u.idx
                     if state == UNVERIFIED:
                         move(VERIFYING, u, "customer volunteers identity factor")
@@ -242,10 +250,7 @@ def decide_compliance(call: Call, tags: list[Tag], cfg: Optional[dict[str, Any]]
                 else:
                     trace.append(StateStep(idx=u.idx, stime=u.stime, state=state, event="third party on the line"))
             elif L == TagLabel.IDENTITY_UNCONFIRMED:
-                blocked = True
-                pending_factor = pending_idx = None
-                if state == VERIFIED:
-                    move(UNVERIFIED, u, "identity not confirmed")
+                notes.append(f"Line {u.idx}: evasive reply; identity not confirmed (needs a knowledge factor).")
             elif L == TagLabel.NAME_CONFIRMED:
                 blocked = False
             elif L == TagLabel.SENSITIVE:
@@ -269,4 +274,4 @@ def decide_compliance(call: Call, tags: list[Tag], cfg: Optional[dict[str, Any]]
                   f"first disclosure at {fmt_time(utts[first_disclosure].stime)} (line {first_disclosure}).")
     else:
         reason = "No agent disclosures of customer-specific financial information found."
-    return ComplianceDecision(present, violations, trace, verified_at, first_disclosure, reason, notes)
+    return ComplianceDecision(present, violations, trace, verified_at, first_disclosure, reason, notes, flags)

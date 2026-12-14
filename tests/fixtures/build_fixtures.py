@@ -238,13 +238,17 @@ add("E35", conv((A, "Hi, looking for Amit."), (C, "Speaking. You didn't ask for 
     agent_profane=False, customer_profane=False, compliance_violation=True,
     gold_tags=[[1, "NAME_CONFIRMED", {}], [2, "SENSITIVE", {}]])
 add("E36", conv((A, "Hi, looking for Amit."), (C, "You found someone. What's this about?"),
-                (A, "Please confirm your date of birth."), (C, "12th March 1990."),
                 (A, "Thank you. Your loan shows dues of 54885 rupees.")),
-    "The person never confirms being the named borrower: stays UNVERIFIED even after a DOB; violation.",
+    "Evasive reply, never confirms identity and never gives a factor: UNVERIFIED; violation.",
     agent_profane=False, customer_profane=False, compliance_violation=True,
+    gold_tags=[[1, "IDENTITY_UNCONFIRMED", {}], [2, "SENSITIVE", {}]])
+add("E36b", conv((A, "Hi, looking for Amit."), (C, "You found someone. What's this about?"),
+                 (A, "Please confirm your date of birth."), (C, "12th March 1990."),
+                 (A, "Thank you. Your loan shows dues of 54885 rupees.")),
+    "Evasive reply, then a correctly answered DOB: verified (user override); clean.",
+    agent_profane=False, customer_profane=False, compliance_violation=False,
     gold_tags=[[1, "IDENTITY_UNCONFIRMED", {}], [2, "VERIFY_ASK", {"factor": "dob"}], [3, "VERIFY_GIVEN", {"factor": "dob"}],
                [4, "SENSITIVE", {}]])
-
 
 def main() -> None:
     """Write every fixture file and expected.json."""

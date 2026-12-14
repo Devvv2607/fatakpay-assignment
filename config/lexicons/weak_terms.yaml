@@ -1,0 +1,3 @@
+# Context-dependent Hindi words: regex gives them low confidence (thresholds.weak_term_confidence);
+# ML / LLM decide by context. "saala" literally means brother-in-law; "kutta" dog; "ullu" owl.
+terms: [saala, saale, sala, kutta, kutte, kutti, ullu, ullu ka pattha, suar, gadhe]

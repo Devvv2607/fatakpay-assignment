@@ -13,20 +13,8 @@
   },
   {
     "speaker": "Agent",
-    "text": "Please confirm your date of birth.",
+    "text": "Thank you. Your loan shows dues of 54885 rupees.",
     "stime": 6.5,
     "etime": 8.5
-  },
-  {
-    "speaker": "Customer",
-    "text": "12th March 1990.",
-    "stime": 9.5,
-    "etime": 11.5
-  },
-  {
-    "speaker": "Agent",
-    "text": "Thank you. Your loan shows dues of 54885 rupees.",
-    "stime": 12.5,
-    "etime": 14.5
   }
 ]

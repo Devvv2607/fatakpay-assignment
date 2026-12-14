@@ -1,0 +1,19 @@
+# Agent-spoken, customer-specific financial information -> SENSITIVE {kind}.
+amount_patterns:
+  - '(?:₹|\brs\.?|\binr)\s?\d[\d,]*(?:\.\d+)?(?:\s?/-)?'
+  - '\b\d[\d,]*(?:\.\d+)?\s?(?:rupees|rupaye|rs\b|/-)'
+  - '\b\d+(?:\.\d+)?\s?(?:k|lakh|lakhs|lac|crore|cr)\b'
+  - '\b(?:ek|do|teen|char|paanch|chhe|saat|aath|nau|das|bees|pachaas|dedh|dhai|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s+(?:hazaar|hazar|thousand|lakh|lac)\b'
+  - '\b(?:dedh|dhai)\s+(?:lakh|hazaar)\b'
+  - '\b(?:outstanding|emi|dues|balance|amount|pending|owe)\b[^.?!]{0,25}\b\d{3,}\b'
+amount_context: [outstanding, emi, dues, balance, owe, pending, unpaid, payment of, amount, settlement, penalty, kisht, baaki, bakaya]
+status_patterns:
+  - '\b(?:emi|payment|account|loan|kisht)\b[^.?!]{0,40}\b(?:overdue|bounced|bounce|defaulted|in default|unpaid|pending|failed|npa|in collections)\b'
+  - '\b(?:overdue|bounced|defaulted|in default|npa)\b'
+  - '\b\d+\s+days?\s+overdue\b'
+  - 'overdue by \d+ days?'
+  - '\b(?:\d+\s+)?dpd\b'
+  - '(?:due hai|baaki hai|overdue ho gaya|bounce ho gaya|penalty lagegi|jama karna)'
+account_patterns: ['(?:account|loan|card)[^.?!]{0,25}(?:ending|ends) (?:with |in )?\d{2,}', '(?:ending|ends) (?:with |in )?\d{3,}']
+due_date_patterns: ['\bdue (?:date )?(?:is |was |on )?(?:the )?\d{1,2}(?:st|nd|rd|th)?\b', '\bdue on\b']
+generic_mention_patterns: ['regarding your (?:personal loan|home loan|vehicle loan|business loan|credit card)', 'about your (?:personal loan|home loan|vehicle loan|business loan|credit card)']

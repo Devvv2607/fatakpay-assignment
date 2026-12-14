@@ -103,14 +103,23 @@ def test_third_party_factor_does_not_verify():
     assert d.present
 
 
-def test_identity_unconfirmed_blocks_until_name_confirmed():
+def test_evasive_reply_alone_does_not_verify():
+    call = make_call((A, "Looking for Amit."), (C, "You found someone."), (A, "Dues are 5000."))
+    assert decide_compliance(call, make_tags((1, "IDENTITY_UNCONFIRMED"), (2, "SENSITIVE"))).present
+
+
+def test_evasive_reply_then_factor_verifies():
     call = make_call((A, "Looking for Amit."), (C, "You found someone."), (A, "Confirm DOB."), (C, "1 Jan 1980."),
                      (A, "Dues are 5000."))
-    tags = make_tags((1, "IDENTITY_UNCONFIRMED"), (2, "VERIFY_ASK"), (3, "VERIFY_GIVEN"), (4, "SENSITIVE"))
-    assert decide_compliance(call, tags).present
-    tags2 = make_tags((1, "IDENTITY_UNCONFIRMED"), (1, "NAME_CONFIRMED", {"span": [5, 9]}), (2, "VERIFY_ASK"),
-                      (3, "VERIFY_GIVEN"), (4, "SENSITIVE"))
-    assert not decide_compliance(call, tags2).present
+    tags = make_tags((1, "IDENTITY_UNCONFIRMED"), (2, "VERIFY_ASK", {"factor": "dob"}), (3, "VERIFY_GIVEN"),
+                     (4, "SENSITIVE"))
+    assert not decide_compliance(call, tags).present
+
+
+def test_unknown_factor_accepted_with_warning_flag():
+    call = make_call((A, "Can you verify yourself?"), (C, "Sure, here it is."), (A, "Dues are 5000."))
+    d = decide_compliance(call, make_tags((0, "VERIFY_ASK"), (1, "VERIFY_GIVEN"), (2, "SENSITIVE")))
+    assert not d.present and "unknown_factor" in d.flags
 
 
 def test_within_utterance_order_uses_spans():

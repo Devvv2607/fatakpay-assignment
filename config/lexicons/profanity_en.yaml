@@ -1,0 +1,37 @@
+# English profanity. Each term is matched on normalized text with word boundaries; letters may repeat.
+# strength: 1.0 strong, 0.8 mild. target_hint is only a default; decide/ML/LLM may refine it.
+terms:
+  - {term: fuck, strength: 1.0, stem: true}        # fuck, fucking, fucker, motherfucker
+  - {term: motherfucker, strength: 1.0}
+  - {term: shit, strength: 1.0, stem: true}
+  - {term: bullshit, strength: 1.0}
+  - {term: piece of shit, strength: 1.0, target_hint: person}
+  - {term: asshole, strength: 1.0, stem: true, target_hint: person}
+  - {term: ass, strength: 0.8}                     # word-boundary only; allowlist covers class/assistant
+  - {term: bitch, strength: 1.0, stem: true, target_hint: person}
+  - {term: bastard, strength: 1.0, stem: true, target_hint: person}
+  - {term: damn, strength: 0.8, stem: true}
+  - {term: goddamn, strength: 0.8}
+  - {term: hell, strength: 0.8}                    # "what the hell", "go to hell"
+  - {term: bloody, strength: 0.8}
+  - {term: freaking, strength: 0.8}
+  - {term: crap, strength: 0.8}
+  - {term: idiot, strength: 0.9, stem: true, target_hint: person}
+  - {term: moron, strength: 0.9, stem: true, target_hint: person}
+  - {term: stupid, strength: 0.7, target_hint: person}
+  - {term: fool, strength: 0.8, stem: true, target_hint: person}
+  - {term: shut up, strength: 0.8, target_hint: person}
+  - {term: dick, strength: 0.9, target_hint: person}
+  - {term: prick, strength: 0.9, target_hint: person}
+  - {term: wtf, strength: 0.9}
+  - {term: stfu, strength: 0.9, target_hint: person}
+masked_patterns:   # masked forms; matched on lowercased original text
+  - 'f\*+k?\w*'
+  - 'sh\*+t'
+  - 'b\*+ch'
+  - 'a\*+hole'
+  - 'ch\*+[iy]a'
+  - 'bh?\*+[cd]'
+  - '\[(?:censored|bleep|beep|profanity)\]'
+  - '\((?:beep|bleep)\)'
+  - '<(?:profanity|beep|bleep)>'

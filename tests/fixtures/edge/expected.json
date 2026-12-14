@@ -801,10 +801,28 @@
     ]
   },
   "E36": {
-    "description": "The person never confirms being the named borrower: stays UNVERIFIED even after a DOB; violation.",
+    "description": "Evasive reply, never confirms identity and never gives a factor: UNVERIFIED; violation.",
     "agent_profane": false,
     "customer_profane": false,
     "compliance_violation": true,
+    "gold_tags": [
+      [
+        1,
+        "IDENTITY_UNCONFIRMED",
+        {}
+      ],
+      [
+        2,
+        "SENSITIVE",
+        {}
+      ]
+    ]
+  },
+  "E36b": {
+    "description": "Evasive reply, then a correctly answered DOB: verified (user override); clean.",
+    "agent_profane": false,
+    "customer_profane": false,
+    "compliance_violation": false,
     "gold_tags": [
       [
         1,

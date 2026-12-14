@@ -1,0 +1,5 @@
+# Agent lines matching these are not SENSITIVE on their own (unless a customer amount is also present).
+safe_deflect_patterns: ["(?:can'?t|cannot|can not|won'?t) (?:share|discuss|disclose)[^.?!]*(?:until|unless|before)[^.?!]*verif", 'before i (?:share|discuss)[^.?!]*verif', 'need to verify[^.?!]*before']
+callback_patterns: ["(?:call|ring) (?:you )?(?:back )?(?:at|on|tomorrow|later)", "i'?ll call"]
+helpline_patterns: ['helpline', 'toll[- ]free', '1800[\s\d]+']
+payment_instruction_patterns: ['upi id', 'payment link', 'pay (?:via|through|using)', 'our website']
